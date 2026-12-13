@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alien Phonics Decoder</title>
+  <!-- Load Google Fonts: Fredoka for playful rounded letters, Nunito for clear UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              sky: '#E0F2FE',
+              mint: '#DCFCE7',
+              lavender: '#F3E8FF',
+              peach: '#FFEDD5',
+              lemon: '#FEF9C3',
+              pink: '#FCE7F3',
+              slate: '#334155',
+            }
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'float-delayed': 'float 5s ease-in-out 2s infinite',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            'wiggle': 'wiggle 0.5s ease-in-out',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.85)' },
+              '100%': { transform: 'scale(1)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '25%': { transform: 'rotate(-6deg)' },
+              '75%': { transform: 'rotate(6deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Soft playful space background pattern */
+    body {
+      background: linear-gradient(135deg, #E0F2FE 0%, #F3E8FF 50%, #FCE7F3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Decorative floating stars & planets in background */
+    .bg-shape {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    /* Tactile chunky 3D-feel buttons for little fingers */
+    .chunky-btn {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+    }
+    .chunky-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12) !important;
+    }
+
+    /* Sound button dot & dash pulse when active */
+    .grapheme-active {
+      transform: translateY(-6px) scale(1.08);
+      color: #7C3AED;
+    }
+    .grapheme-active .sound-marker {
+      background-color: #8B5CF6;
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.6);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-700 flex flex-col items-center justify-between p-3 sm:p-6 relative">
+
+  <!-- Decorative Pastel Space Background SVGs -->
+  <svg class="bg-shape top-6 left-6 w-16 h-16 text-yellow-300 animate-float" viewBox="0 0 64 64" fill="currentColor">
+    <path d="M32 4l7.5 18.5L59 25l-14.5 13 4 19L32 47l-16.5 10 4-19L5 25l19.5-2.5z"/>
+  </svg>
+  <svg class="bg-shape bottom-10 left-8 w-24 h-24 text-teal-200 animate-float-delayed" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="28" fill="currentColor"/>
+    <ellipse cx="50" cy="50" rx="45" ry="12" transform="rotate(-20 50 50)" stroke="#A7F3D0" stroke-width="6"/>
+  </svg>
+  <svg class="bg-shape top-12 right-8 w-20 h-20 text-pink-200 animate-float-delayed" viewBox="0 0 64 64" fill="currentColor">
+    <circle cx="32" cy="32" r="24"/>
+    <circle cx="24" cy="24" r="5" fill="#FBCFE8"/>
+    <circle cx="40" cy="36" r="7" fill="#FBCFE8"/>
+  </svg>
+  <svg class="bg-shape bottom-8 right-10 w-14 h-14 text-purple-200 animate-float" viewBox="0 0 64 64" fill="currentColor">
+    <path d="M32 4l7.5 18.5L59 25l-14.5 13 4 19L32 47l-16.5 10 4-19L5 25l19.5-2.5z"/>
+  </svg>
+
+  <!-- Main App Container -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center gap-4 sm:gap-6 my-auto">
+
+    <!-- Top Header & Phase Selector -->
+    <header class="w-full bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-white flex flex-col items-center gap-3">
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-purple-100 text-purple-700 font-display font-bold px-3 py-1 rounded-full text-sm sm:text-base">
+            🚀 Alien Phonics
+          </span>
+          <span class="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-slate-400">
+            Year 1 Prep
+          </span>
+        </div>
+
+        <!-- Star Counter Badge -->
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-200 px-3.5 py-1 rounded-full">
+          <span class="text-lg">⭐</span>
+          <span id="star-count" class="font-display font-bold text-amber-700 text-base sm:text-lg">0</span>
+          <span class="text-xs font-bold text-amber-600 hidden xs:inline">Decoded</span>
+        </div>
+      </div>
+
+      <!-- UK Phonics Phase Tabs -->
+      <nav aria-label="Phonics Phase Selection" class="grid grid-cols-4 gap-2 w-full">
+        <button data-phase="2" class="phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC]">
+          Phase 2
+          <span class="block text-[10px] sm:text-xs font-sans font-semibold opacity-80">Simple CVC</span>
+        </button>
+        <button data-phase="3" class="phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-slate-600 border-2 border-slate-200 shadow-[0_4px_0_#E2E8F0]">
+          Phase 3
+          <span class="block text-[10px] sm:text-xs font-sans font-semibold opacity-80">Digraphs</span>
+        </button>
+        <button data-phase="4" class="phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-slate-600 border-2 border-slate-200 shadow-[0_4px_0_#E2E8F0]">
+          Phase 4
+          <span class="block text-[10px] sm:text-xs font-sans font-semibold opacity-80">Blends</span>
+        </button>
+        <button data-phase="5" class="phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-slate-600 border-2 border-slate-200 shadow-[0_4px_0_#E2E8F0]">
+          Phase 5
+          <span class="block text-[10px] sm:text-xs font-sans font-semibold opacity-80">Split & Alt</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Word & Alien Stage Card -->
+    <section class="w-full bg-white/95 backdrop-blur-md rounded-[2.25rem] p-5 sm:p-8 shadow-xl border-4 border-white flex flex-col items-center relative overflow-hidden">
+
+      <!-- Friendly Alien Character SVG -->
+      <div id="alien-container" class="mb-2 sm:mb-4 transition-transform duration-300 cursor-pointer" title="Tap the alien!">
+        <!-- Injected dynamically via JS so each word gets a cute pastel alien -->
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-purple-400 mb-3 text-center">
+        Tap each dot or dash as you say the sound!
+      </p>
+
+      <!-- Interactive Grapheme & Sound Buttons Display -->
+      <div id="word-stage" class="flex flex-wrap items-end justify-center gap-3 sm:gap-5 my-2 sm:my-4 min-h-[125px] sm:min-h-[145px]">
+        <!-- Grapheme tiles with dots/dashes injected here -->
+      </div>
+
+      <!-- Parent Helper / Phonetic Reveal Box (Hidden until toggled) -->
+      <div id="parent-box" class="hidden w-full max-w-md bg-purple-50 border-2 border-purple-200 rounded-2xl p-3.5 mt-3 text-center animate-pop">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-200 text-purple-800 px-2.5 py-0.5 rounded-full">
+            Parent Guide
+          </span>
+          <p id="phonetic-guide" class="font-bold text-purple-900 text-base sm:text-lg">
+            <!-- e.g., Sounds like: "z - o - p" -> "zop" -->
+          </p>
+        </div>
+        <p id="tts-status" class="text-xs text-purple-600 mt-1 font-semibold">
+          🔊 Speaking blended word...
+        </p>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full mt-5 sm:mt-6">
+        <!-- Parent Check / TTS Blend Button -->
+        <button id="check-btn" class="chunky-btn flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-display font-bold text-lg sm:text-xl border-2 border-amber-300 shadow-[0_5px_0_#FCD34D]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span>Parent Check</span>
+        </button>
+
+        <!-- Next Alien Word Button -->
+        <button id="next-btn" class="chunky-btn flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-emerald-200 hover:bg-emerald-300 text-emerald-950 font-display font-bold text-lg sm:text-xl border-2 border-emerald-300 shadow-[0_5px_0_#6EE7B7]">
+          <span>Next Alien Word</span>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Subtle Toggle for Sound Buttons (Dots & Dashes) -->
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <button id="toggle-buttons-btn" class="text-xs font-bold text-slate-400 hover:text-purple-600 transition-colors flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-purple-50">
+          <span id="toggle-icon">👁️</span>
+          <span id="toggle-label">Hide Sound Buttons (Test Mode)</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Footer Tip -->
+    <footer class="text-center text-xs sm:text-sm text-slate-500 font-semibold max-w-lg px-2">
+      <p>
+        💡 <strong>Tip:</strong> In the UK Year 1 Phonics Check, alien words are always shown next to a picture of an alien so children know not to try turning them into real words!
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * UK Year 1 Phonics Screening Check - Pseudo-word Bank
+     * Structured with explicit grapheme segmentation for sound buttons:
+     * - Single letters = Dot
+     * - Digraphs / Trigraphs = Dash
+     * - Split digraphs (Phase 5) = Curved arch connecting the two vowels
+     * - ttsWord: phonetic spelling tailored for UK English TTS engines to pronounce cleanly
+     * - guide: simple phonetic breakdown for parents
+     */
+    const WORD_BANK = {
+      2: [
+        { graphemes: ['z', 'o', 'p'], ttsWord: 'zop', guide: 'z - o - p' },
+        { graphemes: ['v', 'a', 'p'], ttsWord: 'vap', guide: 'v - a - p' },
+        { graphemes: ['m', 'e', 'b'], ttsWord: 'meb', guide: 'm - e - b' },
+        { graphemes: ['g', 'i', 'f'], ttsWord: 'giff', guide: 'g (hard) - i - f' },
+        { graphemes: ['n', 'u', 'd'], ttsWord: 'nud', guide: 'n - u - d' },
+        { graphemes: ['j', 'o', 't'], ttsWord: 'jot', guide: 'j - o - t' },
+        { graphemes: ['w', 'e', 'g'], ttsWord: 'weg', guide: 'w - e - g' },
+        { graphemes: ['k', 'i', 'b'], ttsWord: 'kib', guide: 'k - i - b' },
+        { graphemes: ['h', 'a', 'z'], ttsWord: 'haz', guide: 'h - a - z' },
+        { graphemes: ['t', 'u', 'p'], ttsWord: 'tup', guide: 't - u - p' },
+        { graphemes: ['b', 'o', 'f'], ttsWord: 'boff', guide: 'b - o - f' },
+        { graphemes: ['d', 'a', 'g'], ttsWord: 'dag', guide: 'd - a - g' },
+        { graphemes: ['p', 'e', 'm'], ttsWord: 'pem', guide: 'p - e - m' },
+        { graphemes: ['y', 'o', 'k'], ttsWord: 'yock', guide: 'y - o - k' },
+        { graphemes: ['f', 'i', 'g', 's'], ttsWord: 'figs', guide: 'f - i - g - s' },
+        { graphemes: ['l', 'u', 'ff'], ttsWord: 'luff', guide: 'l - u - ff' },
+        { graphemes: ['z', 'a', 'll'], ttsWord: 'zall', guide: 'z - a - ll' },
+        { graphemes: ['v', 'e', 'ss'], ttsWord: 'vess', guide: 'v - e - ss' }
+      ],
+      3: [
+        { graphemes: ['sh', 'o', 'p'], ttsWord: 'shop', guide: 'sh - o - p' },
+        { graphemes: ['ch', 'a', 'b'], ttsWord: 'chab', guide: 'ch - a - b' },
+        { graphemes: ['th', 'i', 'm'], ttsWord: 'thim', guide: 'th - i - m' },
+        { graphemes: ['qu', 'e', 'g'], ttsWord: 'kweg', guide: 'qu - e - g' },
+        { graphemes: ['z', 'ee', 'p'], ttsWord: 'zeep', guide: 'z - ee - p' },
+        { graphemes: ['b', 'oa', 't'], ttsWord: 'boat', guide: 'b - oa - t' },
+        { graphemes: ['f', 'ai', 'n'], ttsWord: 'fain', guide: 'f - ai - n (rhymes with rain)' },
+        { graphemes: ['v', 'igh', 't'], ttsWord: 'vite', guide: 'v - igh - t (rhymes with night)' },
+        { graphemes: ['j', 'oo', 'b'], ttsWord: 'joob', guide: 'j - oo - b (long oo as in moon)' },
+        { graphemes: ['k', 'ar', 'p'], ttsWord: 'karp', guide: 'k - ar - p (rhymes with harp)' },
+        { graphemes: ['g', 'or', 'n'], ttsWord: 'gorn', guide: 'g - or - n (rhymes with horn)' },
+        { graphemes: ['z', 'ur', 'f'], ttsWord: 'zerf', guide: 'z - ur - f (rhymes with surf)' },
+        { graphemes: ['p', 'ow', 'd'], ttsWord: 'powd', guide: 'p - ow - d (rhymes with loud)' },
+        { graphemes: ['m', 'oi', 'b'], ttsWord: 'moib', guide: 'm - oi - b (oi as in coin)' },
+        { graphemes: ['sh', 'ear', 'p'], ttsWord: 'shearp', guide: 'sh - ear - p (ear as in hear)' },
+        { graphemes: ['ch', 'air', 'g'], ttsWord: 'chairg', guide: 'ch - air - g' },
+        { graphemes: ['th', 'er', 'b'], ttsWord: 'therb', guide: 'th - er - b' },
+        { graphemes: ['n', 'i', 'ng'], ttsWord: 'ning', guide: 'n - i - ng' }
+      ],
+      4: [
+        { graphemes: ['f', 'l', 'e', 'g'], ttsWord: 'fleg', guide: 'f - l - e - g' },
+        { graphemes: ['s', 'p', 'r', 'o', 't'], ttsWord: 'sprot', guide: 's - p - r - o - t' },
+        { graphemes: ['g', 'r', 'a', 'n', 't'], ttsWord: 'grant', guide: 'g - r - a - n - t' },
+        { graphemes: ['b', 'l', 'i', 'n', 'k'], ttsWord: 'blink', guide: 'b - l - i - n - k' },
+        { graphemes: ['c', 'r', 'u', 'm', 'p'], ttsWord: 'crump', guide: 'c - r - u - m - p' },
+        { graphemes: ['s', 't', 'r', 'a', 'p'], ttsWord: 'strap', guide: 's - t - r - a - p' },
+        { graphemes: ['t', 'w', 'e', 'l', 'f'], ttsWord: 'twelf', guide: 't - w - e - l - f' },
+        { graphemes: ['s', 'n', 'a', 'r', 'p'], ttsWord: 'snarp', guide: 's - n - a - r - p' },
+        { graphemes: ['c', 'l', 'o', 's', 't'], ttsWord: 'clost', guide: 'c - l - o - s - t' },
+        { graphemes: ['d', 'r', 'i', 'f', 't'], ttsWord: 'drift', guide: 'd - r - i - f - t' },
+        { graphemes: ['s', 'k', 'r', 'e', 'b'], ttsWord: 'skreb', guide: 's - k - r - e - b' },
+        { graphemes: ['f', 'r', 'o', 'n', 'g'], ttsWord: 'frong', guide: 'f - r - o - ng' },
+        { graphemes: ['p', 'l', 'oo', 'm'], ttsWord: 'ploom', guide: 'p - l - oo - m' },
+        { graphemes: ['s', 'p', 'ee', 'ch'], ttsWord: 'speech', guide: 's - p - ee - ch' },
+        { graphemes: ['g', 'l', 'oa', 'b'], ttsWord: 'globe', guide: 'g - l - oa - b' },
+        { graphemes: ['t', 'r', 'ai', 'n', 't'], ttsWord: 'traint', guide: 't - r - ai - n - t' }
+      ],
+      5: [
+        { graphemes: ['z', 'ay', 'p'], ttsWord: 'zape', guide: 'z - ay - p (ay as in play)' },
+        { graphemes: ['f', 'ou', 'b'], ttsWord: 'fowb', guide: 'f - ou - b (ou as in cloud)' },
+        { graphemes: ['p', 'ie', 'g'], ttsWord: 'pige', guide: 'p - ie - g (ie as in tie)' },
+        { graphemes: ['g', 'ea', 'm'], ttsWord: 'geem', guide: 'g (hard) - ea - m (ea as in leaf)' },
+        { graphemes: ['b', 'oy', 't'], ttsWord: 'boyt', guide: 'b - oy - t (oy as in boy)' },
+        { graphemes: ['s', 'ir', 'p'], ttsWord: 'serp', guide: 's - ir - p (ir as in bird)' },
+        { graphemes: ['k', 'ue', 'b'], ttsWord: 'kyoob', guide: 'k - ue - b (ue as in rescue)' },
+        { graphemes: ['z', 'aw', 'n'], ttsWord: 'zawn', guide: 'z - aw - n (aw as in saw)' },
+        { graphemes: ['wh', 'e', 'b'], ttsWord: 'web', guide: 'wh - e - b' },
+        { graphemes: ['ph', 'o', 'g'], ttsWord: 'fog', guide: 'ph (f) - o - g' },
+        { graphemes: ['g', 'ew', 'p'], ttsWord: 'goop', guide: 'g - ew - p (ew as in chew)' },
+        { graphemes: ['t', 'oe', 'b'], ttsWord: 'tobe', guide: 't - oe - b (oe as in toe)' },
+        { graphemes: ['s', 'au', 'p'], ttsWord: 'sorp', guide: 's - au - p (au as in haunt)' },
+        // Split digraph words marked with splitDigraph: true (index 1 and index 3 are linked)
+        { graphemes: ['z', 'a', 'p', 'e'], splitDigraph: [1, 3], ttsWord: 'zape', guide: 'z - a_e - p (magic e makes "ay")' },
+        { graphemes: ['b', 'i', 'k', 'e'], splitDigraph: [1, 3], ttsWord: 'bike', guide: 'b - i_e - k (magic e makes "igh")' },
+        { graphemes: ['f', 'o', 'm', 'e'], splitDigraph: [1, 3], ttsWord: 'foam', guide: 'f - o_e - m (magic e makes "oa")' },
+        { graphemes: ['v', 'u', 't', 'e'], splitDigraph: [1, 3], ttsWord: 'vyoot', guide: 'v - u_e - t (magic e makes "oo/yoo")' },
+        { graphemes: ['s', 't', 'r', 'a', 'k', 'e'], splitDigraph: [3, 5], ttsWord: 'strake', guide: 's - t - r - a_e - k' }
+      ]
+    };
+
+    // Cute Pastel Alien SVG Generator
+    const ALIEN_PALETTES = [
+      { body: '#A7F3D0', belly: '#D1FAE5', spots: '#34D399', horns: '#FDE68A' }, // Mint
+      { body: '#DDD6FE', belly: '#EDE9FE', spots: '#A78BFA', horns: '#FBCFE8' }, // Lavender
+      { body: '#BAE6FD', belly: '#E0F2FE', spots: '#38BDF8', horns: '#FDE047' }, // Sky
+      { body: '#FBCFE8', belly: '#FCE7F3', spots: '#F472B6', horns: '#A7F3D0' }, // Pink
+      { body: '#FED7AA', belly: '#FFEDD5', spots: '#FB923C', horns: '#BAE6FD' }, // Peach
+    ];
+
+    function createAlienSVG(seed) {
+      const p = ALIEN_PALETTES[seed % ALIEN_PALETTES.length];
+      const eyesCount = (seed % 3) + 1; // 1, 2, or 3 eyes!
+
+      let eyesMarkup = '';
+      if (eyesCount === 1) {
+        eyesMarkup = `
+          <circle cx="60" cy="48" r="14" fill="white"/>
+          <circle cx="60" cy="48" r="7" fill="#1E293B"/>
+          <circle cx="63" cy="45" r="2.5" fill="white"/>
+        `;
+      } else if (eyesCount === 2) {
+        eyesMarkup = `
+          <circle cx="46" cy="48" r="10" fill="white"/>
+          <circle cx="46" cy="48" r="5" fill="#1E293B"/>
+          <circle cx="48" cy="46" r="2" fill="white"/>
+          <circle cx="74" cy="48" r="10" fill="white"/>
+          <circle cx="74" cy="48" r="5" fill="#1E293B"/>
+          <circle cx="76" cy="46" r="2" fill="white"/>
+        `;
+      } else {
+        eyesMarkup = `
+          <circle cx="40" cy="50" r="8" fill="white"/>
+          <circle cx="40" cy="50" r="4" fill="#1E293B"/>
+          <circle cx="60" cy="44" r="9" fill="white"/>
+          <circle cx="60" cy="44" r="4.5" fill="#1E293B"/>
+          <circle cx="80" cy="50" r="8" fill="white"/>
+          <circle cx="80" cy="50" r="4" fill="#1E293B"/>
+        `;
+      }
+
+      return `
+        <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-md animate-float" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Antennae -->
+          <path d="M45 24 Q38 8 30 10" stroke="${p.spots}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="30" cy="10" r="6" fill="${p.horns}"/>
+          <path d="M75 24 Q82 8 90 10" stroke="${p.spots}" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="90" cy="10" r="6" fill="${p.horns}"/>
+          
+          <!-- Little Feet -->
+          <ellipse cx="44" cy="98" rx="11" ry="6" fill="${p.spots}"/>
+          <ellipse cx="76" cy="98" rx="11" ry="6" fill="${p.spots}"/>
+
+          <!-- Main Chubby Alien Body -->
+          <path d="M24 68 C24 34, 40 20, 60 20 C80 20, 96 34, 96 68 C96 88, 82 96, 60 96 C38 96, 24 88, 24 68 Z" fill="${p.body}"/>
+          
+          <!-- Belly Patch -->
+          <ellipse cx="60" cy="76" rx="22" ry="14" fill="${p.belly}"/>
+
+          <!-- Cute Spots -->
+          <circle cx="34" cy="68" r="4" fill="${p.spots}" opacity="0.6"/>
+          <circle cx="86" cy="68" r="4" fill="${p.spots}" opacity="0.6"/>
+
+          <!-- Eyes -->
+          ${eyesMarkup}
+
+          <!-- Happy Smile -->
+          <path d="M51 66 Q60 74 69 66" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      `;
+    }
+
+    // App State
+    let currentPhase = 2;
+    let currentWordObj = null;
+    let usedIndices = { 2: [], 3: [], 4: [], 5: [] };
+    let decodedCount = 0;
+    let showSoundButtons = true;
+    let wordCounter = 0;
+    let currentWordAwarded = false;
+
+    // DOM Elements
+    const wordStage = document.getElementById('word-stage');
+    const alienContainer = document.getElementById('alien-container');
+    const parentBox = document.getElementById('parent-box');
+    const phoneticGuide = document.getElementById('phonetic-guide');
+    const ttsStatus = document.getElementById('tts-status');
+    const checkBtn = document.getElementById('check-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const starCountEl = document.getElementById('star-count');
+    const phaseBtns = document.querySelectorAll('.phase-btn');
+    const toggleButtonsBtn = document.getElementById('toggle-buttons-btn');
+    const toggleLabel = document.getElementById('toggle-label');
+    const toggleIcon = document.getElementById('toggle-icon');
+
+    // Initialize Web Audio API for gentle tactile pop/chime feedback when tapping sound buttons
+    let audioCtx = null;
+    function playTapPop(pitchMultiplier = 1) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(360 * pitchMultiplier, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(520 * pitchMultiplier, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {
+        // Ignore if audio context blocked
+      }
+    }
+
+    // Pick a random non-repeating word from the current phase
+    function getNextWord(phase) {
+      const list = WORD_BANK[phase];
+      if (usedIndices[phase].length >= list.length) {
+        usedIndices[phase] = [];
+      }
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * list.length);
+      } while (usedIndices[phase].includes(idx));
+
+      usedIndices[phase].push(idx);
+      return list[idx];
+    }
+
+    // Render the word with interactive sound buttons (dots & dashes)
+    function renderWord(wordObj) {
+      wordStage.innerHTML = '';
+      parentBox.classList.add('hidden');
+      currentWordAwarded = false;
+      wordCounter++;
+
+      // Update Alien
+      alienContainer.innerHTML = createAlienSVG(wordCounter);
+
+      // Wrapper for letters + optional split digraph arch
+      const tilesWrapper = document.createElement('div');
+      tilesWrapper.className = 'relative flex items-end justify-center gap-2 sm:gap-4 px-2';
+
+      wordObj.graphemes.forEach((grapheme, index) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.setAttribute('aria-label', `Sound button ${index + 1}: ${grapheme}`);
+        tile.className = 'grapheme-tile group flex flex-col items-center justify-end p-2 sm:p-3 rounded-2xl hover:bg-purple-50/80 transition-all duration-200 cursor-pointer focus:outline-none';
+
+        // Lowercase Sassoon/Fredoka style letters (standard for UK Reception/Year 1)
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'font-display font-bold text-6xl sm:text-7xl md:text-8xl text-slate-800 tracking-wide leading-none transition-colors duration-200';
+        letterSpan.textContent = grapheme;
+
+        // Sound button marker (Dot for 1 letter, Dash for 2+ letters)
+        const markerContainer = document.createElement('div');
+        markerContainer.className = `h-7 flex items-center justify-center mt-3 sm:mt-4 transition-opacity duration-200 ${showSoundButtons ? 'opacity-100' : 'opacity-0'}`;
+
+        const marker = document.createElement('div');
+        const isDigraph = grapheme.length > 1;
+        const isSplitMember = wordObj.splitDigraph && wordObj.splitDigraph.includes(index);
+
+        if (isSplitMember) {
+          // Small dot under split digraph letters (arch drawn below)
+          marker.className = 'sound-marker w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-purple-300 transition-all duration-200';
+        } else if (isDigraph) {
+          // Dash under digraphs/trigraphs
+          marker.className = 'sound-marker w-12 sm:w-16 h-3.5 sm:h-4 rounded-full bg-sky-400 transition-all duration-200';
+        } else {
+          // Dot under single graphemes
+          marker.className = 'sound-marker w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-pink-400 transition-all duration-200';
+        }
+
+        markerContainer.appendChild(marker);
+        tile.appendChild(letterSpan);
+        tile.appendChild(markerContainer);
+
+        // Tap interaction: highlights the grapheme & plays a gentle pop
+        tile.addEventListener('click', () => {
+          playTapPop(1 + index * 0.12);
+
+          // If split digraph, highlight both paired vowels together!
+          if (isSplitMember) {
+            const allTiles = tilesWrapper.querySelectorAll('.grapheme-tile');
+            wordObj.splitDigraph.forEach(pairIdx => {
+              allTiles[pairIdx].classList.add('grapheme-active');
+              setTimeout(() => allTiles[pairIdx].classList.remove('grapheme-active'), 650);
+            });
+          } else {
+            tile.classList.add('grapheme-active');
+            setTimeout(() => tile.classList.remove('grapheme-active'), 650);
+          }
+        });
+
+        tilesWrapper.appendChild(tile);
+      });
+
+      wordStage.appendChild(tilesWrapper);
+
+      // Draw a curved split-digraph smile/arch if applicable (e.g., a_e)
+      if (wordObj.splitDigraph && showSoundButtons) {
+        const archNote = document.createElement('div');
+        archNote.className = 'w-full text-center -mt-1';
+        archNote.innerHTML = `<span class="inline-block text-xs font-bold text-purple-500 bg-purple-100/80 px-2.5 py-0.5 rounded-full">✨ Split sound (magic e)</span>`;
+        wordStage.appendChild(archNote);
+      }
+    }
+
+    // Speak the blended word using Web Speech API (UK English preferred)
+    function speakBlendedWord(ttsWord) {
+      if (!('speechSynthesis' in window)) {
+        ttsStatus.textContent = '🔇 Speech not supported in this browser — use the phonetic guide above!';
+        return;
+      }
+
+      // Cancel any ongoing speech
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(ttsWord);
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.85; // Slightly slower for clarity
+      utterance.pitch = 1.05;
+
+      // Try to select a British English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const ukVoice = voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                      voices.find(v => v.lang === 'en-GB') ||
+                      voices.find(v => v.lang.startsWith('en'));
+      if (ukVoice) {
+        utterance.voice = ukVoice;
+      }
+
+      ttsStatus.textContent = '🔊 Speaking blended word...';
+      utterance.onend = () => {
+        ttsStatus.textContent = '✅ Tap "Parent Check" again to replay';
+      };
+      utterance.onerror = () => {
+        ttsStatus.textContent = 'ℹ️ Use the phonetic guide above to check!';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Preload voices in Chrome/Safari
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // Sweep animation across all sound buttons when Parent Check is pressed
+    function animateSweep() {
+      const tiles = wordStage.querySelectorAll('.grapheme-tile');
+      tiles.forEach((tile, idx) => {
+        setTimeout(() => {
+          tile.classList.add('grapheme-active');
+          setTimeout(() => tile.classList.remove('grapheme-active'), 450);
+        }, idx * 180);
+      });
+    }
+
+    // Event Listeners
+    checkBtn.addEventListener('click', () => {
+      if (!currentWordObj) return;
+      phoneticGuide.textContent = `Sounds: ${currentWordObj.guide} → "${currentWordObj.ttsWord}"`;
+      parentBox.classList.remove('hidden');
+      animateSweep();
+      speakBlendedWord(currentWordObj.ttsWord);
+
+      // Award a star once per decoded word
+      if (!currentWordAwarded) {
+        decodedCount++;
+        starCountEl.textContent = decodedCount;
+        currentWordAwarded = true;
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      playTapPop(1.3);
+      currentWordObj = getNextWord(currentPhase);
+      renderWord(currentWordObj);
+    });
+
+    alienContainer.addEventListener('click', () => {
+      playTapPop(1.5);
+      const svg = alienContainer.querySelector('svg');
+      if (svg) {
+        svg.classList.remove('animate-wiggle');
+        void svg.offsetWidth; // trigger reflow
+        svg.classList.add('animate-wiggle');
+      }
+    });
+
+    phaseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedPhase = parseInt(btn.dataset.phase, 10);
+        currentPhase = selectedPhase;
+
+        // Update active tab styling
+        phaseBtns.forEach(b => {
+          b.className = 'phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-slate-600 border-2 border-slate-200 shadow-[0_4px_0_#E2E8F0]';
+        });
+        btn.className = 'phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC]';
+
+        currentWordObj = getNextWord(currentPhase);
+        renderWord(currentWordObj);
+      });
+    });
+
+    toggleButtonsBtn.addEventListener('click', () => {
+      showSoundButtons = !showSoundButtons;
+      toggleLabel.textContent = showSoundButtons
+        ? 'Hide Sound Buttons (Test Mode)'
+        : 'Show Sound Buttons (Dots & Dashes)';
+      toggleIcon.textContent = showSoundButtons ? '👁️' : '✨';
+      renderWord(currentWordObj);
+    });
+
+    // Initial Load
+    window.addEventListener('DOMContentLoaded', () => {
+      currentWordObj = getNextWord(currentPhase);
+      renderWord(currentWordObj);
+    });
+  </script>
+</body>
+</html>

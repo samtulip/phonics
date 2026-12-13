@@ -163,7 +163,7 @@
         <!-- Injected dynamically via JS so each word gets a cute pastel alien -->
       </div>
 
-      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-purple-400 mb-3 text-center">
+      <p id="word-mode-tip" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-purple-400 mb-3 text-center">
         Tap each dot or dash as you say the sound!
       </p>
 
@@ -206,11 +206,16 @@
         </button>
       </div>
 
-      <!-- Subtle Toggle for Sound Buttons (Dots & Dashes) -->
-      <div class="mt-4 flex items-center justify-center gap-2">
-        <button id="toggle-buttons-btn" class="text-xs font-bold text-slate-400 hover:text-purple-600 transition-colors flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-purple-50">
-          <span id="toggle-icon">👁️</span>
-          <span id="toggle-label">Hide Sound Buttons (Test Mode)</span>
+      <!-- Difficulty Level Selector -->
+      <div class="mt-4 flex items-center justify-center gap-2" role="group" aria-label="Difficulty level">
+        <button data-difficulty="easy" class="difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]">
+          Easy
+        </button>
+        <button data-difficulty="medium" class="difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-white text-slate-500 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]">
+          Medium
+        </button>
+        <button data-difficulty="hard" class="difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-white text-slate-500 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]">
+          Hard
         </button>
       </div>
 
@@ -393,7 +398,7 @@
     let currentWordObj = null;
     let usedIndices = { 2: [], 3: [], 4: [], 5: [] };
     let decodedCount = 0;
-    let showSoundButtons = true;
+    let difficultyLevel = 'easy';
     let wordCounter = 0;
     let currentWordAwarded = false;
 
@@ -407,9 +412,8 @@
     const nextBtn = document.getElementById('next-btn');
     const starCountEl = document.getElementById('star-count');
     const phaseBtns = document.querySelectorAll('.phase-btn');
-    const toggleButtonsBtn = document.getElementById('toggle-buttons-btn');
-    const toggleLabel = document.getElementById('toggle-label');
-    const toggleIcon = document.getElementById('toggle-icon');
+    const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+    const wordModeTip = document.getElementById('word-mode-tip');
 
     // Initialize Web Audio API for gentle tactile pop/chime feedback when tapping sound buttons
     let audioCtx = null;
@@ -462,6 +466,22 @@
       // Update Alien
       alienContainer.innerHTML = createAlienSVG(wordCounter);
 
+      if (difficultyLevel === 'hard') {
+        const testWord = document.createElement('span');
+        testWord.className = 'font-display font-bold text-6xl sm:text-7xl md:text-8xl text-slate-800 tracking-normal leading-none';
+        testWord.textContent = wordObj.graphemes.join('');
+        testWord.setAttribute('aria-label', `Alien word: ${testWord.textContent}`);
+        wordStage.appendChild(testWord);
+        wordModeTip.textContent = 'Read the whole word';
+        return;
+      }
+
+      if (difficultyLevel === 'medium') {
+        wordModeTip.textContent = 'Read each grapheme';
+      } else {
+        wordModeTip.textContent = 'Tap each dot or dash as you say the sound!';
+      }
+
       // Wrapper for letters + optional split digraph arch
       const tilesWrapper = document.createElement('div');
       tilesWrapper.className = 'relative flex items-end justify-center gap-2 sm:gap-4 px-2';
@@ -479,7 +499,8 @@
 
         // Sound button marker (Dot for 1 letter, Dash for 2+ letters)
         const markerContainer = document.createElement('div');
-        markerContainer.className = `h-7 flex items-center justify-center mt-3 sm:mt-4 transition-opacity duration-200 ${showSoundButtons ? 'opacity-100' : 'opacity-0'}`;
+        markerContainer.className = `h-7 flex items-center justify-center mt-3 sm:mt-4 transition-opacity duration-200 ${difficultyLevel === 'easy' ? 'opacity-100' : 'opacity-0'}`;
+        markerContainer.style.opacity = difficultyLevel === 'easy' ? '1' : '0';
 
         const marker = document.createElement('div');
         const isDigraph = grapheme.length > 1;
@@ -523,7 +544,7 @@
       wordStage.appendChild(tilesWrapper);
 
       // Draw a curved split-digraph smile/arch if applicable (e.g., a_e)
-      if (wordObj.splitDigraph && showSoundButtons) {
+      if (wordObj.splitDigraph && difficultyLevel === 'easy') {
         const archNote = document.createElement('div');
         archNote.className = 'w-full text-center -mt-1';
         archNote.innerHTML = `<span class="inline-block text-xs font-bold text-purple-500 bg-purple-100/80 px-2.5 py-0.5 rounded-full">✨ Split sound (magic e)</span>`;
@@ -630,13 +651,17 @@
       });
     });
 
-    toggleButtonsBtn.addEventListener('click', () => {
-      showSoundButtons = !showSoundButtons;
-      toggleLabel.textContent = showSoundButtons
-        ? 'Hide Sound Buttons (Test Mode)'
-        : 'Show Sound Buttons (Dots & Dashes)';
-      toggleIcon.textContent = showSoundButtons ? '👁️' : '✨';
-      renderWord(currentWordObj);
+    difficultyBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        difficultyLevel = btn.dataset.difficulty;
+
+        difficultyBtns.forEach(b => {
+          b.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-white text-slate-500 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]';
+        });
+        btn.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]';
+
+        renderWord(currentWordObj);
+      });
     });
 
     // Initial Load

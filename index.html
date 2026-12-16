@@ -185,6 +185,9 @@
         <p id="tts-status" class="text-xs text-purple-600 mt-1 font-semibold">
           🔊 Speaking blended word...
         </p>
+        <button id="report-pronunciation-btn" type="button" class="chunky-btn mt-3 py-2 px-4 rounded-xl bg-white hover:bg-purple-100 text-purple-800 font-bold text-sm border-2 border-purple-200 shadow-[0_3px_0_#DDD6FE]">
+          Report pronunciation as a bug
+        </button>
       </div>
 
       <!-- Action Buttons Row -->
@@ -539,6 +542,7 @@
     const phoneticGuide = document.getElementById('phonetic-guide');
     const ttsStatus = document.getElementById('tts-status');
     const checkBtn = document.getElementById('check-btn');
+    const reportPronunciationBtn = document.getElementById('report-pronunciation-btn');
     const nextBtn = document.getElementById('next-btn');
     const starCountEl = document.getElementById('star-count');
     const phaseBtns = document.querySelectorAll('.phase-btn');
@@ -747,6 +751,17 @@
         starCountEl.textContent = decodedCount;
         currentWordAwarded = true;
       }
+    });
+
+    reportPronunciationBtn.addEventListener('click', () => {
+      if (!currentWordObj) return;
+
+      const word = currentWordObj.graphemes.join('');
+      const params = new URLSearchParams({
+        title: `Pronunciation issue with "${word}"`,
+        body: `### Alien word\n${word}\n\n### Pronunciation used by Parent Check\n${currentWordObj.ttsWord}\n\n### What seems wrong?\n`,
+      });
+      window.open(`https://github.com/samtulip/phonics/issues/new?${params}`, '_blank', 'noopener,noreferrer');
     });
 
     nextBtn.addEventListener('click', () => {

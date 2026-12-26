@@ -549,6 +549,17 @@
     const difficultyBtns = document.querySelectorAll('.difficulty-btn');
     const wordModeTip = document.getElementById('word-mode-tip');
 
+    function setDifficultyLevel(level) {
+      difficultyLevel = level;
+      difficultyBtns.forEach(btn => {
+        if (btn.dataset.difficulty === level) {
+          btn.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]';
+        } else {
+          btn.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-white text-slate-500 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]';
+        }
+      });
+    }
+
     // Initialize Web Audio API for gentle tactile pop/chime feedback when tapping sound buttons
     let audioCtx = null;
     function playTapPop(pitchMultiplier = 1) {
@@ -791,6 +802,10 @@
         });
         btn.className = 'phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC]';
 
+        if (selectedPhase === 4) {
+          setDifficultyLevel('hard');
+        }
+
         currentWordObj = getNextWord(currentPhase);
         renderWord(currentWordObj);
       });
@@ -798,13 +813,7 @@
 
     difficultyBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        difficultyLevel = btn.dataset.difficulty;
-
-        difficultyBtns.forEach(b => {
-          b.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-white text-slate-500 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]';
-        });
-        btn.className = 'difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]';
-
+        setDifficultyLevel(btn.dataset.difficulty);
         renderWord(currentWordObj);
       });
     });

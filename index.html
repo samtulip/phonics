@@ -154,8 +154,8 @@
         </button>
       </nav>
 
-      <!-- Phase 4 reading mode -->
-      <div id="phase4-mode" class="hidden grid grid-cols-2 gap-2 w-full" role="group" aria-label="Phase 4 reading mode">
+      <!-- Phase 4 and 5 reading mode -->
+      <div id="story-mode-selector" class="hidden grid grid-cols-2 gap-2 w-full" role="group" aria-label="Reading mode">
         <button id="word-mode-btn" type="button" class="chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]">
           Alien words
         </button>
@@ -518,6 +518,59 @@
       { sentence: 'The flibber and flazzle saw a beautiful sunset.', targets: ['flibber', 'flazzle', 'saw', 'beautiful'] }
     ];
 
+    const PHASE5_STORIES = [
+      { sentence: 'The snizzle and snookums were in a group.', targets: ['snizzle', 'snookums', 'were', 'in'] },
+      { sentence: 'The jimjam and jimjim were the best of friends.', targets: ['jimjam', 'jimjim', 'best', 'of'] },
+      { sentence: 'The wumplenook and wuggle were on the same team.', targets: ['wumplenook', 'wuggle', 'were', 'on'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching hats.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were playing a game of hide-and-seek.', targets: ['snickelfritz', 'snookle', 'playing', 'game'] },
+      { sentence: 'The jimjim and jimjim were on the same level.', targets: ['jimjim', 'jimjim', 'same', 'level'] },
+      { sentence: 'The wizzle and whirly were going on a bike ride together.', targets: ['wizzle', 'whirly', 'going', 'bike'] },
+      { sentence: 'The flibber and flazzle were in a book together.', targets: ['flibber', 'flazzle', 'were', 'book'] },
+      { sentence: 'The snizzle and snookums were best friends forever.', targets: ['snizzle', 'snookums', 'best', 'friends'] },
+      { sentence: 'The jimjam and jimjim loved to play together.', targets: ['jimjam', 'jimjim', 'loved', 'to'] },
+      { sentence: 'The wumplenook and wuggle were in a band together.', targets: ['wumplenook', 'wuggle', 'were', 'band'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching shoes.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were on the same page.', targets: ['snickelfritz', 'snookle', 'same', 'page'] },
+      { sentence: 'The jimjim and jimjim were the same height.', targets: ['jimjim', 'jimjim', 'same', 'height'] },
+      { sentence: 'The wizzle and whirly were going on a picnic together.', targets: ['wizzle', 'whirly', 'going', 'picnic'] },
+      { sentence: 'The flibber and flazzle were in the same class.', targets: ['flibber', 'flazzle', 'were', 'same'] },
+      { sentence: 'The snizzle and snookums loved to eat the same food.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam and jimjim were best friends forever.', targets: ['jimjam', 'jimjim', 'best', 'friends'] },
+      { sentence: 'The wumplenook and wuggle were in the same team.', targets: ['wumplenook', 'wuggle', 'were', 'same'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching socks.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were on the same level.', targets: ['snickelfritz', 'snookle', 'same', 'level'] },
+      { sentence: 'The jimjim and jimjim loved to play together.', targets: ['jimjim', 'jimjim', 'loved', 'to'] },
+      { sentence: 'The wizzle and whirly were going on a bike ride together.', targets: ['wizzle', 'whirly', 'going', 'bike'] },
+      { sentence: 'The flibber and flazzle were in a book together.', targets: ['flibber', 'flazzle', 'were', 'book'] },
+      { sentence: 'The snizzle and snookums were best friends forever.', targets: ['snizzle', 'snookums', 'best', 'friends'] },
+      { sentence: 'The jimjam and jimjim loved to play together.', targets: ['jimjam', 'jimjim', 'loved', 'to'] },
+      { sentence: 'The wumplenook and wuggle were in a band together.', targets: ['wumplenook', 'wuggle', 'were', 'band'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching hats.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were on the same page.', targets: ['snickelfritz', 'snookle', 'same', 'page'] },
+      { sentence: 'The jimjim and jimjim were the same height.', targets: ['jimjim', 'jimjim', 'same', 'height'] },
+      { sentence: 'The wizzle and whirly were going on a picnic together.', targets: ['wizzle', 'whirly', 'going', 'picnic'] },
+      { sentence: 'The flibber and flazzle were in the same class.', targets: ['flibber', 'flazzle', 'were', 'same'] },
+      { sentence: 'The snizzle and snookums loved to eat the same food.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam and jimjim were best friends forever.', targets: ['jimjam', 'jimjim', 'best', 'friends'] },
+      { sentence: 'The wumplenook and wuggle were in the same team.', targets: ['wumplenook', 'wuggle', 'were', 'same'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching socks.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were on the same level.', targets: ['snickelfritz', 'snookle', 'same', 'level'] },
+      { sentence: 'The jimjim and jimjim loved to play together.', targets: ['jimjim', 'jimjim', 'loved', 'to'] },
+      { sentence: 'The wizzle and whirly were going on a bike ride together.', targets: ['wizzle', 'whirly', 'going', 'bike'] },
+      { sentence: 'The flibber and flazzle were in a book together.', targets: ['flibber', 'flazzle', 'were', 'book'] },
+      { sentence: 'The snizzle and snookums were best friends forever.', targets: ['snizzle', 'snookums', 'best', 'friends'] },
+      { sentence: 'The jimjam and jimjim loved to play together.', targets: ['jimjam', 'jimjim', 'loved', 'to'] },
+      { sentence: 'The wumplenook and wuggle were in a band together.', targets: ['wumplenook', 'wuggle', 'were', 'band'] },
+      { sentence: 'The flibulux and flazzlepunk were wearing matching hats.', targets: ['flibulux', 'flazzlepunk', 'wearing', 'matching'] },
+      { sentence: 'The snickelfritz and snookle were on the same page.', targets: ['snickelfritz', 'snookle', 'same', 'page'] },
+      { sentence: 'The jimjim and jimjim were the same height.', targets: ['jimjim', 'jimjim', 'same', 'height'] },
+      { sentence: 'The wizzle and whirly were going on a picnic together.', targets: ['wizzle', 'whirly', 'going', 'picnic'] },
+      { sentence: 'The flibber and flazzle were in the same class.', targets: ['flibber', 'flazzle', 'were', 'same'] },
+      { sentence: 'The snizzle and snookums loved to eat the same food.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam and jimjim were best friends forever.', targets: ['jimjam', 'jimjim', 'best', 'friends'] }
+    ];
+
     // Cute Pastel Alien SVG Generator
     const ALIEN_PALETTES = [
       { body: '#A7F3D0', belly: '#D1FAE5', spots: '#34D399', horns: '#FDE68A' }, // Mint
@@ -595,7 +648,7 @@
     let currentStoryObj = null;
     let currentMode = 'word';
     let usedIndices = { 2: [], 3: [], 4: [], 5: [] };
-    let usedStoryIndices = [];
+    let usedStoryIndices = { 4: [], 5: [] };
     let decodedCount = 0;
     let difficultyLevel = 'easy';
     let wordCounter = 0;
@@ -614,7 +667,7 @@
     const phaseBtns = document.querySelectorAll('.phase-btn');
     const difficultyBtns = document.querySelectorAll('.difficulty-btn');
     const wordModeTip = document.getElementById('word-mode-tip');
-    const phase4Mode = document.getElementById('phase4-mode');
+    const storyModeSelector = document.getElementById('story-mode-selector');
     const wordModeBtn = document.getElementById('word-mode-btn');
     const storyModeBtn = document.getElementById('story-mode-btn');
     const difficultySelector = document.getElementById('difficulty-selector');
@@ -671,16 +724,17 @@
       return list[idx];
     }
 
-    function getNextStory() {
-      if (usedStoryIndices.length >= PHASE4_STORIES.length) {
-        usedStoryIndices = [];
+    function getNextStory(phase = currentPhase) {
+      const list = phase === 5 ? PHASE5_STORIES : PHASE4_STORIES;
+      if (usedStoryIndices[phase].length >= list.length) {
+        usedStoryIndices[phase] = [];
       }
       let idx;
       do {
-        idx = Math.floor(Math.random() * PHASE4_STORIES.length);
-      } while (usedStoryIndices.includes(idx));
-      usedStoryIndices.push(idx);
-      return PHASE4_STORIES[idx];
+        idx = Math.floor(Math.random() * list.length);
+      } while (usedStoryIndices[phase].includes(idx));
+      usedStoryIndices[phase].push(idx);
+      return list[idx];
     }
 
     function renderStory(storyObj) {
@@ -894,7 +948,7 @@
       let body;
       if (currentMode === 'story') {
         if (!currentStoryObj) return;
-        title = 'Pronunciation issue with a Phase 4 story';
+        title = `Pronunciation issue with a Phase ${currentPhase} story`;
         body = `### Story sentence\n${currentStoryObj.sentence}\n\n### What seems wrong?\n`;
       } else {
         if (!currentWordObj) return;
@@ -911,8 +965,8 @@
 
     nextBtn.addEventListener('click', () => {
       playTapPop(1.3);
-      if (currentMode === 'story' && currentPhase === 4) {
-        currentStoryObj = getNextStory();
+      if (currentMode === 'story' && (currentPhase === 4 || currentPhase === 5)) {
+        currentStoryObj = getNextStory(currentPhase);
         renderStory(currentStoryObj);
       } else {
         currentWordObj = getNextWord(currentPhase);
@@ -941,19 +995,19 @@
         });
         btn.className = 'phase-btn chunky-btn py-2 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC]';
 
-        if (selectedPhase === 4) {
+        if (selectedPhase === 4 || selectedPhase === 5) {
           setDifficultyLevel('hard');
-          phase4Mode.classList.remove('hidden');
+          storyModeSelector.classList.remove('hidden');
         } else {
-          phase4Mode.classList.add('hidden');
+          storyModeSelector.classList.add('hidden');
           if (currentMode === 'story') {
             currentMode = 'word';
             setWordModeButtons();
           }
         }
 
-        if (selectedPhase === 4 && currentMode === 'story') {
-          currentStoryObj = getNextStory();
+        if ((selectedPhase === 4 || selectedPhase === 5) && currentMode === 'story') {
+          currentStoryObj = getNextStory(selectedPhase);
           renderStory(currentStoryObj);
         } else {
           currentWordObj = getNextWord(currentPhase);
@@ -984,18 +1038,18 @@
     }
 
     wordModeBtn.addEventListener('click', () => {
-      if (currentPhase !== 4) return;
+      if (currentPhase !== 4 && currentPhase !== 5) return;
       currentMode = 'word';
       setWordModeButtons();
-      currentWordObj = getNextWord(4);
+      currentWordObj = getNextWord(currentPhase);
       renderWord(currentWordObj);
     });
 
     storyModeBtn.addEventListener('click', () => {
-      if (currentPhase !== 4) return;
+      if (currentPhase !== 4 && currentPhase !== 5) return;
       currentMode = 'story';
       setWordModeButtons();
-      currentStoryObj = getNextStory();
+      currentStoryObj = getNextStory(currentPhase);
       renderStory(currentStoryObj);
     });
 

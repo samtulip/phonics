@@ -1,0 +1,447 @@
+[
+  {
+    "sentence": "The wizzle was a big fluffy dog.",
+    "targets": [
+      "wizzle",
+      "fluffy",
+      "big",
+      "was"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle went on a trip.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "went",
+      "on"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums played outside.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "played",
+      "outside"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a happy kitty cat.",
+    "targets": [
+      "jimjam",
+      "happy",
+      "kitty",
+      "cat"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle went to the park.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were best friends.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "were",
+      "best"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle went on an adventure.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "went",
+      "on"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a silly goose.",
+    "targets": [
+      "jimjim",
+      "silly",
+      "goose"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went on a bike ride.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "on"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in a band.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to dance.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a superstar.",
+    "targets": [
+      "jimjam",
+      "superstar"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in a play.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were in a sports team.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were in a club.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a famous actor.",
+    "targets": [
+      "jimjim",
+      "famous",
+      "actor"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went to the movies.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in a concert.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to eat cake.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "cake"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a delicious dessert.",
+    "targets": [
+      "jimjam",
+      "delicious",
+      "dessert"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle went to the zoo.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk saw a penguin.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "saw",
+      "penguin"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle went to the beach.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a fun day at the beach.",
+    "targets": [
+      "jimjim",
+      "fun",
+      "day",
+      "beach"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went to the park.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle saw a butterfly.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "saw",
+      "butterfly"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to play outside.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a great day to play outside.",
+    "targets": [
+      "jimjam",
+      "great",
+      "day",
+      "play"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle went to the store.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk bought some milk.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "bought",
+      "milk"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle saw a cow.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "saw",
+      "cow"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a happy day to see a cow.",
+    "targets": [
+      "jimjim",
+      "happy",
+      "day",
+      "see"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went to school.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle saw their teacher.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "saw",
+      "teacher"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to learn.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a great day to learn.",
+    "targets": [
+      "jimjam",
+      "great",
+      "day",
+      "learn"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle went to the library.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk found a book.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "found",
+      "book"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle saw a robot.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "saw",
+      "robot"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a fun day to play with a robot.",
+    "targets": [
+      "jimjim",
+      "fun",
+      "day",
+      "play"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went to the museum.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle saw a dinosaur.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "saw",
+      "dinosaur"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to see a dinosaur.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam was a great day to see a dinosaur.",
+    "targets": [
+      "jimjam",
+      "great",
+      "day",
+      "see"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle went to the garden.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk saw a flower.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "saw",
+      "flower"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle loved to pick flowers.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjim was a fun day to pick flowers.",
+    "targets": [
+      "jimjim",
+      "fun",
+      "day",
+      "pick"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly went to the beach at sunset.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "went",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle saw a beautiful sunset.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "saw",
+      "beautiful"
+    ]
+  }
+]

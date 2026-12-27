@@ -1,0 +1,452 @@
+[
+  {
+    "graphemes": [
+      "sh",
+      "a",
+      "p"
+    ],
+    "ttsWord": "shap",
+    "guide": "sh - a - p"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "a",
+      "b"
+    ],
+    "ttsWord": "chab",
+    "guide": "ch - a - b"
+  },
+  {
+    "graphemes": [
+      "th",
+      "i",
+      "m"
+    ],
+    "ttsWord": "thim",
+    "guide": "th - i - m"
+  },
+  {
+    "graphemes": [
+      "qu",
+      "e",
+      "g"
+    ],
+    "ttsWord": "kweg",
+    "guide": "qu - e - g"
+  },
+  {
+    "graphemes": [
+      "z",
+      "ee",
+      "p"
+    ],
+    "ttsWord": "zeep",
+    "guide": "z - ee - p"
+  },
+  {
+    "graphemes": [
+      "b",
+      "oa",
+      "m"
+    ],
+    "ttsWord": "boam",
+    "guide": "b - oa - m"
+  },
+  {
+    "graphemes": [
+      "f",
+      "ai",
+      "n"
+    ],
+    "ttsWord": "fain",
+    "guide": "f - ai - n (rhymes with rain)"
+  },
+  {
+    "graphemes": [
+      "v",
+      "igh",
+      "t"
+    ],
+    "ttsWord": "vight",
+    "guide": "v - igh - t (rhymes with night)"
+  },
+  {
+    "graphemes": [
+      "j",
+      "oo",
+      "b"
+    ],
+    "ttsWord": "joob",
+    "guide": "j - oo - b (long oo as in moon)"
+  },
+  {
+    "graphemes": [
+      "k",
+      "ar",
+      "p"
+    ],
+    "ttsWord": "karp",
+    "guide": "k - ar - p (rhymes with harp)"
+  },
+  {
+    "graphemes": [
+      "g",
+      "or",
+      "n"
+    ],
+    "ttsWord": "gorn",
+    "guide": "g - or - n (rhymes with horn)"
+  },
+  {
+    "graphemes": [
+      "z",
+      "ur",
+      "f"
+    ],
+    "ttsWord": "zerf",
+    "guide": "z - ur - f (rhymes with surf)"
+  },
+  {
+    "graphemes": [
+      "p",
+      "ow",
+      "d"
+    ],
+    "ttsWord": "powd",
+    "guide": "p - ow - d (rhymes with loud)"
+  },
+  {
+    "graphemes": [
+      "m",
+      "oi",
+      "b"
+    ],
+    "ttsWord": "moib",
+    "guide": "m - oi - b (oi as in coin)"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "ear",
+      "p"
+    ],
+    "ttsWord": "shearp",
+    "guide": "sh - ear - p (ear as in hear)"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "air",
+      "g"
+    ],
+    "ttsWord": "chairg",
+    "guide": "ch - air - g"
+  },
+  {
+    "graphemes": [
+      "th",
+      "er",
+      "b"
+    ],
+    "ttsWord": "therb",
+    "guide": "th - er - b"
+  },
+  {
+    "graphemes": [
+      "n",
+      "i",
+      "ng"
+    ],
+    "ttsWord": "ning",
+    "guide": "n - i - ng"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "ee",
+      "b"
+    ],
+    "ttsWord": "sheeb",
+    "guide": "sh - ee - b"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "oo",
+      "p"
+    ],
+    "ttsWord": "choop",
+    "guide": "ch - oo - p"
+  },
+  {
+    "graphemes": [
+      "th",
+      "oa",
+      "m"
+    ],
+    "ttsWord": "thoam",
+    "guide": "th - oa - m"
+  },
+  {
+    "graphemes": [
+      "ng",
+      "ai",
+      "r"
+    ],
+    "ttsWord": "ngair",
+    "guide": "ng - ai - r"
+  },
+  {
+    "graphemes": [
+      "qu",
+      "igh",
+      "n"
+    ],
+    "ttsWord": "kighn",
+    "guide": "qu - igh - n"
+  },
+  {
+    "graphemes": [
+      "b",
+      "ee",
+      "th"
+    ],
+    "ttsWord": "beeth",
+    "guide": "b - ee - th"
+  },
+  {
+    "graphemes": [
+      "d",
+      "oa",
+      "z"
+    ],
+    "ttsWord": "doaz",
+    "guide": "d - oa - z"
+  },
+  {
+    "graphemes": [
+      "h",
+      "ai",
+      "b"
+    ],
+    "ttsWord": "haib",
+    "guide": "h - ai - b"
+  },
+  {
+    "graphemes": [
+      "m",
+      "igh",
+      "p"
+    ],
+    "ttsWord": "mighp",
+    "guide": "m - igh - p"
+  },
+  {
+    "graphemes": [
+      "r",
+      "oo",
+      "n"
+    ],
+    "ttsWord": "roon",
+    "guide": "r - oo - n"
+  },
+  {
+    "graphemes": [
+      "l",
+      "ar",
+      "m"
+    ],
+    "ttsWord": "larm",
+    "guide": "l - ar - m"
+  },
+  {
+    "graphemes": [
+      "v",
+      "or",
+      "p"
+    ],
+    "ttsWord": "vorp",
+    "guide": "v - or - p"
+  },
+  {
+    "graphemes": [
+      "g",
+      "ur",
+      "d"
+    ],
+    "ttsWord": "gerd",
+    "guide": "g - ur - d"
+  },
+  {
+    "graphemes": [
+      "z",
+      "ow",
+      "b"
+    ],
+    "ttsWord": "zowb",
+    "guide": "z - ow - b (rhymes with cow)"
+  },
+  {
+    "graphemes": [
+      "c",
+      "oi",
+      "r"
+    ],
+    "ttsWord": "coir",
+    "guide": "c - oi - r"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "ear",
+      "m"
+    ],
+    "ttsWord": "shearm",
+    "guide": "sh - ear - m"
+  },
+  {
+    "graphemes": [
+      "p",
+      "air",
+      "g"
+    ],
+    "ttsWord": "pairg",
+    "guide": "p - air - g"
+  },
+  {
+    "graphemes": [
+      "d",
+      "er",
+      "n"
+    ],
+    "ttsWord": "dern",
+    "guide": "d - er - n"
+  },
+  {
+    "graphemes": [
+      "t",
+      "i",
+      "ng"
+    ],
+    "ttsWord": "ting",
+    "guide": "t - i - ng"
+  },
+  {
+    "graphemes": [
+      "m",
+      "e",
+      "ng"
+    ],
+    "ttsWord": "meng",
+    "guide": "m - e - ng"
+  },
+  {
+    "graphemes": [
+      "f",
+      "a",
+      "ng"
+    ],
+    "ttsWord": "fang",
+    "guide": "f - a - ng"
+  },
+  {
+    "graphemes": [
+      "qu",
+      "a",
+      "ck"
+    ],
+    "ttsWord": "kwack",
+    "guide": "qu - a - ck"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "i",
+      "ll"
+    ],
+    "ttsWord": "chill",
+    "guide": "ch - i - ll"
+  },
+  {
+    "graphemes": [
+      "th",
+      "e",
+      "ss"
+    ],
+    "ttsWord": "thess",
+    "guide": "th - e - ss"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "u",
+      "ck"
+    ],
+    "ttsWord": "shuck",
+    "guide": "sh - u - ck"
+  },
+  {
+    "graphemes": [
+      "n",
+      "oa",
+      "r"
+    ],
+    "ttsWord": "noar",
+    "guide": "n - oa - r"
+  },
+  {
+    "graphemes": [
+      "g",
+      "ee",
+      "z"
+    ],
+    "ttsWord": "geez",
+    "guide": "g - ee - z"
+  },
+  {
+    "graphemes": [
+      "p",
+      "igh",
+      "l"
+    ],
+    "ttsWord": "pighl",
+    "guide": "p - igh - l"
+  },
+  {
+    "graphemes": [
+      "b",
+      "ur",
+      "n"
+    ],
+    "ttsWord": "bern",
+    "guide": "b - ur - n"
+  },
+  {
+    "graphemes": [
+      "r",
+      "oi",
+      "d"
+    ],
+    "ttsWord": "roid",
+    "guide": "r - oi - d"
+  },
+  {
+    "graphemes": [
+      "j",
+      "air",
+      "p"
+    ],
+    "ttsWord": "jairp",
+    "guide": "j - air - p"
+  },
+  {
+    "graphemes": [
+      "w",
+      "ear",
+      "b"
+    ],
+    "ttsWord": "wearb",
+    "guide": "w - ear - b"
+  }
+]

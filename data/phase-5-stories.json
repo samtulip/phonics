@@ -1,0 +1,452 @@
+[
+  {
+    "sentence": "The snizzle and snookums were in a group.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "were",
+      "in"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim were the best of friends.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "best",
+      "of"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were on the same team.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "on"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching hats.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were playing a game of hide-and-seek.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "playing",
+      "game"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim were on the same level.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "same",
+      "level"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a bike ride together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "bike"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in a book together.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "book"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums were best friends forever.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "best",
+      "friends"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim loved to play together.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in a band together.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "band"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching shoes.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were on the same page.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "same",
+      "page"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim were the same height.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "same",
+      "height"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a picnic together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "picnic"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in the same class.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "same"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to eat the same food.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim were best friends forever.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "best",
+      "friends"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in the same team.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "same"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching socks.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were on the same level.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "same",
+      "level"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim loved to play together.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a bike ride together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "bike"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in a book together.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "book"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums were best friends forever.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "best",
+      "friends"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim loved to play together.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in a band together.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "band"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching hats.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were on the same page.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "same",
+      "page"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim were the same height.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "same",
+      "height"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a picnic together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "picnic"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in the same class.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "same"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to eat the same food.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim were best friends forever.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "best",
+      "friends"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in the same team.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "same"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching socks.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were on the same level.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "same",
+      "level"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim loved to play together.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a bike ride together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "bike"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in a book together.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "book"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums were best friends forever.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "best",
+      "friends"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim loved to play together.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The wumplenook and wuggle were in a band together.",
+    "targets": [
+      "wumplenook",
+      "wuggle",
+      "were",
+      "band"
+    ]
+  },
+  {
+    "sentence": "The flibulux and flazzlepunk were wearing matching hats.",
+    "targets": [
+      "flibulux",
+      "flazzlepunk",
+      "wearing",
+      "matching"
+    ]
+  },
+  {
+    "sentence": "The snickelfritz and snookle were on the same page.",
+    "targets": [
+      "snickelfritz",
+      "snookle",
+      "same",
+      "page"
+    ]
+  },
+  {
+    "sentence": "The jimjim and jimjim were the same height.",
+    "targets": [
+      "jimjim",
+      "jimjim",
+      "same",
+      "height"
+    ]
+  },
+  {
+    "sentence": "The wizzle and whirly were going on a picnic together.",
+    "targets": [
+      "wizzle",
+      "whirly",
+      "going",
+      "picnic"
+    ]
+  },
+  {
+    "sentence": "The flibber and flazzle were in the same class.",
+    "targets": [
+      "flibber",
+      "flazzle",
+      "were",
+      "same"
+    ]
+  },
+  {
+    "sentence": "The snizzle and snookums loved to eat the same food.",
+    "targets": [
+      "snizzle",
+      "snookums",
+      "loved",
+      "to"
+    ]
+  },
+  {
+    "sentence": "The jimjam and jimjim were best friends forever.",
+    "targets": [
+      "jimjam",
+      "jimjim",
+      "best",
+      "friends"
+    ]
+  }
+]

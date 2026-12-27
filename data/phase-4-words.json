@@ -1,0 +1,537 @@
+[
+  {
+    "graphemes": [
+      "f",
+      "l",
+      "e",
+      "g"
+    ],
+    "ttsWord": "fleg",
+    "guide": "f - l - e - g"
+  },
+  {
+    "graphemes": [
+      "s",
+      "p",
+      "r",
+      "o",
+      "t"
+    ],
+    "ttsWord": "sprot",
+    "guide": "s - p - r - o - t"
+  },
+  {
+    "graphemes": [
+      "g",
+      "r",
+      "a",
+      "n",
+      "z"
+    ],
+    "ttsWord": "granz",
+    "guide": "g - r - a - n - z"
+  },
+  {
+    "graphemes": [
+      "b",
+      "l",
+      "i",
+      "n",
+      "t"
+    ],
+    "ttsWord": "blint",
+    "guide": "b - l - i - n - t"
+  },
+  {
+    "graphemes": [
+      "c",
+      "r",
+      "u",
+      "m",
+      "f"
+    ],
+    "ttsWord": "crumf",
+    "guide": "c - r - u - m - f"
+  },
+  {
+    "graphemes": [
+      "s",
+      "t",
+      "r",
+      "a",
+      "b"
+    ],
+    "ttsWord": "strab",
+    "guide": "s - t - r - a - b"
+  },
+  {
+    "graphemes": [
+      "t",
+      "w",
+      "e",
+      "l",
+      "p"
+    ],
+    "ttsWord": "twelp",
+    "guide": "t - w - e - l - p"
+  },
+  {
+    "graphemes": [
+      "s",
+      "n",
+      "a",
+      "r",
+      "p"
+    ],
+    "ttsWord": "snarp",
+    "guide": "s - n - a - r - p"
+  },
+  {
+    "graphemes": [
+      "c",
+      "l",
+      "o",
+      "s",
+      "t"
+    ],
+    "ttsWord": "clost",
+    "guide": "c - l - o - s - t"
+  },
+  {
+    "graphemes": [
+      "d",
+      "r",
+      "i",
+      "f",
+      "p"
+    ],
+    "ttsWord": "drifp",
+    "guide": "d - r - i - f - p"
+  },
+  {
+    "graphemes": [
+      "s",
+      "k",
+      "r",
+      "e",
+      "b"
+    ],
+    "ttsWord": "skreb",
+    "guide": "s - k - r - e - b"
+  },
+  {
+    "graphemes": [
+      "f",
+      "r",
+      "o",
+      "n",
+      "g"
+    ],
+    "ttsWord": "frong",
+    "guide": "f - r - o - ng"
+  },
+  {
+    "graphemes": [
+      "p",
+      "l",
+      "oo",
+      "m"
+    ],
+    "ttsWord": "ploom",
+    "guide": "p - l - oo - m"
+  },
+  {
+    "graphemes": [
+      "s",
+      "p",
+      "ee",
+      "b"
+    ],
+    "ttsWord": "speeb",
+    "guide": "s - p - ee - b"
+  },
+  {
+    "graphemes": [
+      "g",
+      "l",
+      "oa",
+      "m"
+    ],
+    "ttsWord": "gloam",
+    "guide": "g - l - oa - m"
+  },
+  {
+    "graphemes": [
+      "t",
+      "r",
+      "ai",
+      "n",
+      "p"
+    ],
+    "ttsWord": "trainp",
+    "guide": "t - r - ai - n - p"
+  },
+  {
+    "graphemes": [
+      "b",
+      "r",
+      "i",
+      "m",
+      "p"
+    ],
+    "ttsWord": "brimp",
+    "guide": "b - r - i - m - p"
+  },
+  {
+    "graphemes": [
+      "c",
+      "l",
+      "a",
+      "n",
+      "v"
+    ],
+    "ttsWord": "klanv",
+    "guide": "c - l - a - n - v"
+  },
+  {
+    "graphemes": [
+      "d",
+      "w",
+      "e",
+      "l",
+      "b"
+    ],
+    "ttsWord": "dwelb",
+    "guide": "d - w - e - l - b"
+  },
+  {
+    "graphemes": [
+      "f",
+      "l",
+      "o",
+      "m",
+      "p"
+    ],
+    "ttsWord": "flomp",
+    "guide": "f - l - o - m - p"
+  },
+  {
+    "graphemes": [
+      "g",
+      "l",
+      "i",
+      "t",
+      "h"
+    ],
+    "ttsWord": "glith",
+    "guide": "g - l - i - t - h"
+  },
+  {
+    "graphemes": [
+      "k",
+      "r",
+      "e",
+      "m",
+      "t"
+    ],
+    "ttsWord": "kremt",
+    "guide": "k - r - e - m - t"
+  },
+  {
+    "graphemes": [
+      "m",
+      "p",
+      "a",
+      "n",
+      "d"
+    ],
+    "ttsWord": "mpand",
+    "guide": "m - p - a - n - d"
+  },
+  {
+    "graphemes": [
+      "p",
+      "l",
+      "u",
+      "f",
+      "t"
+    ],
+    "ttsWord": "pluft",
+    "guide": "p - l - u - f - t"
+  },
+  {
+    "graphemes": [
+      "r",
+      "s",
+      "o",
+      "b",
+      "z"
+    ],
+    "ttsWord": "rsobz",
+    "guide": "r - s - o - b - z"
+  },
+  {
+    "graphemes": [
+      "s",
+      "l",
+      "i",
+      "m",
+      "g"
+    ],
+    "ttsWord": "slimg",
+    "guide": "s - l - i - m - g"
+  },
+  {
+    "graphemes": [
+      "t",
+      "r",
+      "o",
+      "l",
+      "v"
+    ],
+    "ttsWord": "trolv",
+    "guide": "t - r - o - l - v"
+  },
+  {
+    "graphemes": [
+      "v",
+      "l",
+      "a",
+      "m",
+      "p"
+    ],
+    "ttsWord": "vlamp",
+    "guide": "v - l - a - m - p"
+  },
+  {
+    "graphemes": [
+      "w",
+      "r",
+      "e",
+      "n",
+      "d"
+    ],
+    "ttsWord": "wrend",
+    "guide": "w - r - e - n - d"
+  },
+  {
+    "graphemes": [
+      "z",
+      "c",
+      "l",
+      "a",
+      "f"
+    ],
+    "ttsWord": "zclaf",
+    "guide": "z - c - l - a - f"
+  },
+  {
+    "graphemes": [
+      "b",
+      "r",
+      "a",
+      "s",
+      "k"
+    ],
+    "ttsWord": "brask",
+    "guide": "b - r - a - s - k"
+  },
+  {
+    "graphemes": [
+      "c",
+      "r",
+      "e",
+      "p",
+      "z"
+    ],
+    "ttsWord": "crepz",
+    "guide": "c - r - e - p - z"
+  },
+  {
+    "graphemes": [
+      "d",
+      "r",
+      "o",
+      "n",
+      "b"
+    ],
+    "ttsWord": "dronb",
+    "guide": "d - r - o - n - b"
+  },
+  {
+    "graphemes": [
+      "f",
+      "l",
+      "a",
+      "n",
+      "g"
+    ],
+    "ttsWord": "flang",
+    "guide": "f - l - a - n - g"
+  },
+  {
+    "graphemes": [
+      "g",
+      "l",
+      "o",
+      "p",
+      "t"
+    ],
+    "ttsWord": "glopt",
+    "guide": "g - l - o - p - t"
+  },
+  {
+    "graphemes": [
+      "h",
+      "r",
+      "i",
+      "b",
+      "n"
+    ],
+    "ttsWord": "hribn",
+    "guide": "h - r - i - b - n"
+  },
+  {
+    "graphemes": [
+      "k",
+      "l",
+      "e",
+      "f",
+      "r"
+    ],
+    "ttsWord": "klefr",
+    "guide": "k - l - e - f - r"
+  },
+  {
+    "graphemes": [
+      "m",
+      "r",
+      "u",
+      "v",
+      "t"
+    ],
+    "ttsWord": "mruvt",
+    "guide": "m - r - u - v - t"
+  },
+  {
+    "graphemes": [
+      "n",
+      "l",
+      "o",
+      "p",
+      "d"
+    ],
+    "ttsWord": "nlopd",
+    "guide": "n - l - o - p - d"
+  },
+  {
+    "graphemes": [
+      "p",
+      "r",
+      "a",
+      "t",
+      "z"
+    ],
+    "ttsWord": "pratz",
+    "guide": "p - r - a - t - z"
+  },
+  {
+    "graphemes": [
+      "r",
+      "l",
+      "e",
+      "f",
+      "s"
+    ],
+    "ttsWord": "rlefs",
+    "guide": "r - l - e - f - s"
+  },
+  {
+    "graphemes": [
+      "s",
+      "n",
+      "i",
+      "b",
+      "t"
+    ],
+    "ttsWord": "snibt",
+    "guide": "s - n - i - b - t"
+  },
+  {
+    "graphemes": [
+      "t",
+      "l",
+      "o",
+      "r",
+      "p"
+    ],
+    "ttsWord": "tlorp",
+    "guide": "t - l - o - r - p"
+  },
+  {
+    "graphemes": [
+      "v",
+      "r",
+      "u",
+      "n",
+      "g"
+    ],
+    "ttsWord": "vrung",
+    "guide": "v - r - u - n - g"
+  },
+  {
+    "graphemes": [
+      "w",
+      "l",
+      "a",
+      "z",
+      "t"
+    ],
+    "ttsWord": "wlazt",
+    "guide": "w - l - a - z - t"
+  },
+  {
+    "graphemes": [
+      "z",
+      "r",
+      "e",
+      "b",
+      "p"
+    ],
+    "ttsWord": "zrebp",
+    "guide": "z - r - e - b - p"
+  },
+  {
+    "graphemes": [
+      "b",
+      "l",
+      "o",
+      "n",
+      "t"
+    ],
+    "ttsWord": "blont",
+    "guide": "b - l - o - n - t"
+  },
+  {
+    "graphemes": [
+      "c",
+      "l",
+      "i",
+      "p",
+      "z"
+    ],
+    "ttsWord": "clipz",
+    "guide": "c - l - i - p - z"
+  },
+  {
+    "graphemes": [
+      "d",
+      "r",
+      "a",
+      "m",
+      "b"
+    ],
+    "ttsWord": "dramb",
+    "guide": "d - r - a - m - b"
+  }
+]

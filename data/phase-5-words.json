@@ -1,0 +1,511 @@
+[
+  {
+    "graphemes": [
+      "z",
+      "ay",
+      "p"
+    ],
+    "ttsWord": "zape",
+    "guide": "z - ay - p (ay as in play)"
+  },
+  {
+    "graphemes": [
+      "f",
+      "ou",
+      "b"
+    ],
+    "ttsWord": "fowb",
+    "guide": "f - ou - b (ou as in cloud)"
+  },
+  {
+    "graphemes": [
+      "p",
+      "ie",
+      "g"
+    ],
+    "ttsWord": "pieg",
+    "guide": "p - ie - g (ie as in tie)"
+  },
+  {
+    "graphemes": [
+      "g",
+      "ea",
+      "m"
+    ],
+    "ttsWord": "gheem",
+    "guide": "g (hard) - ea - m (ea as in leaf)"
+  },
+  {
+    "graphemes": [
+      "b",
+      "oy",
+      "t"
+    ],
+    "ttsWord": "boyt",
+    "guide": "b - oy - t (oy as in boy)"
+  },
+  {
+    "graphemes": [
+      "s",
+      "ir",
+      "p"
+    ],
+    "ttsWord": "serp",
+    "guide": "s - ir - p (ir as in bird)"
+  },
+  {
+    "graphemes": [
+      "k",
+      "ue",
+      "b"
+    ],
+    "ttsWord": "kyoob",
+    "guide": "k - ue - b (ue as in rescue)"
+  },
+  {
+    "graphemes": [
+      "z",
+      "aw",
+      "n"
+    ],
+    "ttsWord": "zawn",
+    "guide": "z - aw - n (aw as in saw)"
+  },
+  {
+    "graphemes": [
+      "wh",
+      "e",
+      "b"
+    ],
+    "ttsWord": "wheb",
+    "guide": "wh - e - b"
+  },
+  {
+    "graphemes": [
+      "ph",
+      "o",
+      "g"
+    ],
+    "ttsWord": "phog",
+    "guide": "ph (f) - o - g"
+  },
+  {
+    "graphemes": [
+      "g",
+      "ew",
+      "p"
+    ],
+    "ttsWord": "ghewp",
+    "guide": "g - ew - p (ew as in chew)"
+  },
+  {
+    "graphemes": [
+      "t",
+      "oe",
+      "b"
+    ],
+    "ttsWord": "tobe",
+    "guide": "t - oe - b (oe as in toe)"
+  },
+  {
+    "graphemes": [
+      "s",
+      "au",
+      "p"
+    ],
+    "ttsWord": "sorp",
+    "guide": "s - au - p (au as in haunt)"
+  },
+  {
+    "graphemes": [
+      "z",
+      "a",
+      "p",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "zape",
+    "guide": "z - a_e - p (magic e makes \"ay\")"
+  },
+  {
+    "graphemes": [
+      "b",
+      "i",
+      "m",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "bime",
+    "guide": "b - i_e - m (magic e makes \"igh\")"
+  },
+  {
+    "graphemes": [
+      "f",
+      "o",
+      "m",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "foam",
+    "guide": "f - o_e - m (magic e makes \"oa\")"
+  },
+  {
+    "graphemes": [
+      "v",
+      "u",
+      "t",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "vyoot",
+    "guide": "v - u_e - t (magic e makes \"oo/yoo\")"
+  },
+  {
+    "graphemes": [
+      "s",
+      "t",
+      "r",
+      "a",
+      "k",
+      "e"
+    ],
+    "splitDigraph": [
+      3,
+      5
+    ],
+    "ttsWord": "strake",
+    "guide": "s - t - r - a_e - k"
+  },
+  {
+    "graphemes": [
+      "d",
+      "ay",
+      "m"
+    ],
+    "ttsWord": "daym",
+    "guide": "d - ay - m (ay as in play)"
+  },
+  {
+    "graphemes": [
+      "n",
+      "ay",
+      "b"
+    ],
+    "ttsWord": "nayb",
+    "guide": "n - ay - b (ay as in play)"
+  },
+  {
+    "graphemes": [
+      "z",
+      "ou",
+      "d"
+    ],
+    "ttsWord": "zowd",
+    "guide": "z - ou - d (ou as in cloud)"
+  },
+  {
+    "graphemes": [
+      "l",
+      "ou",
+      "p"
+    ],
+    "ttsWord": "lowp",
+    "guide": "l - ou - p (ou as in cloud)"
+  },
+  {
+    "graphemes": [
+      "r",
+      "ie",
+      "m"
+    ],
+    "ttsWord": "reem",
+    "guide": "r - ie - m (ie as in tie)"
+  },
+  {
+    "graphemes": [
+      "t",
+      "ie",
+      "b"
+    ],
+    "ttsWord": "tieb",
+    "guide": "t - ie - b (ie as in tie)"
+  },
+  {
+    "graphemes": [
+      "k",
+      "ea",
+      "b"
+    ],
+    "ttsWord": "keeb",
+    "guide": "k - ea - b (ea as in leaf)"
+  },
+  {
+    "graphemes": [
+      "v",
+      "ea",
+      "d"
+    ],
+    "ttsWord": "veed",
+    "guide": "v - ea - d (ea as in leaf)"
+  },
+  {
+    "graphemes": [
+      "f",
+      "oy",
+      "n"
+    ],
+    "ttsWord": "foyn",
+    "guide": "f - oy - n (oy as in boy)"
+  },
+  {
+    "graphemes": [
+      "w",
+      "oy",
+      "b"
+    ],
+    "ttsWord": "woyb",
+    "guide": "w - oy - b (oy as in boy)"
+  },
+  {
+    "graphemes": [
+      "t",
+      "ir",
+      "d"
+    ],
+    "ttsWord": "terd",
+    "guide": "t - ir - d (ir as in bird)"
+  },
+  {
+    "graphemes": [
+      "m",
+      "ir",
+      "k"
+    ],
+    "ttsWord": "merk",
+    "guide": "m - ir - k (ir as in bird)"
+  },
+  {
+    "graphemes": [
+      "h",
+      "ue",
+      "m"
+    ],
+    "ttsWord": "hyoom",
+    "guide": "h - ue - m (ue as in rescue)"
+  },
+  {
+    "graphemes": [
+      "r",
+      "ue",
+      "t"
+    ],
+    "ttsWord": "rooty",
+    "guide": "r - ue - t (ue as in rescue)"
+  },
+  {
+    "graphemes": [
+      "l",
+      "aw",
+      "b"
+    ],
+    "ttsWord": "lawb",
+    "guide": "l - aw - b (aw as in saw)"
+  },
+  {
+    "graphemes": [
+      "n",
+      "aw",
+      "g"
+    ],
+    "ttsWord": "nawg",
+    "guide": "n - aw - g (aw as in saw)"
+  },
+  {
+    "graphemes": [
+      "ph",
+      "a",
+      "b"
+    ],
+    "ttsWord": "fab",
+    "guide": "ph - a - b (ph makes f)"
+  },
+  {
+    "graphemes": [
+      "ph",
+      "e",
+      "n"
+    ],
+    "ttsWord": "fen",
+    "guide": "ph - e - n (ph makes f)"
+  },
+  {
+    "graphemes": [
+      "wh",
+      "i",
+      "n"
+    ],
+    "ttsWord": "winn",
+    "guide": "wh - i - n"
+  },
+  {
+    "graphemes": [
+      "wh",
+      "o",
+      "m"
+    ],
+    "ttsWord": "wom",
+    "guide": "wh - o - m"
+  },
+  {
+    "graphemes": [
+      "d",
+      "ew",
+      "b"
+    ],
+    "ttsWord": "dyoo-b",
+    "guide": "d - ew - b (ew as in chew)"
+  },
+  {
+    "graphemes": [
+      "p",
+      "ew",
+      "m"
+    ],
+    "ttsWord": "pyoom",
+    "guide": "p - ew - m (ew as in chew)"
+  },
+  {
+    "graphemes": [
+      "z",
+      "oe",
+      "n"
+    ],
+    "ttsWord": "zohn",
+    "guide": "z - oe - n (oe as in toe)"
+  },
+  {
+    "graphemes": [
+      "b",
+      "oe",
+      "r"
+    ],
+    "ttsWord": "bohr",
+    "guide": "b - oe - r (oe as in toe)"
+  },
+  {
+    "graphemes": [
+      "g",
+      "au",
+      "t"
+    ],
+    "ttsWord": "gort",
+    "guide": "g - au - t (au as in haunt)"
+  },
+  {
+    "graphemes": [
+      "v",
+      "au",
+      "m"
+    ],
+    "ttsWord": "vorm",
+    "guide": "v - au - m (au as in haunt)"
+  },
+  {
+    "graphemes": [
+      "m",
+      "a",
+      "z",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "mase",
+    "guide": "m - a_e - z (magic e makes \"ay\")"
+  },
+  {
+    "graphemes": [
+      "h",
+      "i",
+      "l",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "hile",
+    "guide": "h - i_e - l (magic e makes \"igh\")"
+  },
+  {
+    "graphemes": [
+      "r",
+      "o",
+      "n",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "rohn",
+    "guide": "r - o_e - n (magic e makes \"oa\")"
+  },
+  {
+    "graphemes": [
+      "p",
+      "u",
+      "l",
+      "e"
+    ],
+    "splitDigraph": [
+      1,
+      3
+    ],
+    "ttsWord": "pyool",
+    "guide": "p - u_e - l (magic e makes \"oo/yoo\")"
+  },
+  {
+    "graphemes": [
+      "s",
+      "t",
+      "a",
+      "m",
+      "e"
+    ],
+    "splitDigraph": [
+      2,
+      4
+    ],
+    "ttsWord": "stame",
+    "guide": "s - t - a_e - m (magic e makes \"ay\")"
+  },
+  {
+    "graphemes": [
+      "d",
+      "r",
+      "i",
+      "p",
+      "e"
+    ],
+    "splitDigraph": [
+      2,
+      4
+    ],
+    "ttsWord": "dripe",
+    "guide": "d - r - i_e - p (magic e makes \"igh\")"
+  }
+]

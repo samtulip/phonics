@@ -90,6 +90,32 @@
       background-color: #8B5CF6;
       box-shadow: 0 0 14px rgba(139, 92, 246, 0.6);
     }
+
+    /* Story text needs extra line-box and descender padding when it wraps. */
+    .story-sentence {
+      width: 100%;
+      padding: 0.75rem 0.5rem;
+      font-size: 1.875rem;
+      line-height: 1.7;
+    }
+    @media (min-width: 640px) {
+      .story-sentence {
+        font-size: 2.25rem;
+      }
+    }
+    @media (min-width: 768px) {
+      .story-sentence {
+        font-size: 3rem;
+      }
+    }
+    .story-target {
+      display: inline-block;
+      padding: 0.12em 0.25em 0.22em;
+      margin: 0 0.05em;
+      border-radius: 0.5em;
+      line-height: 1.15;
+      vertical-align: baseline;
+    }
   </style>
 </head>
 <body class="font-sans text-slate-700 flex flex-col items-center justify-between p-3 sm:p-6 relative">
@@ -178,7 +204,7 @@
       </p>
 
       <!-- Interactive Grapheme & Sound Buttons Display -->
-      <div id="word-stage" class="flex flex-wrap items-end justify-center gap-3 sm:gap-5 my-2 sm:my-4 min-h-[125px] sm:min-h-[145px]">
+      <div id="word-stage" class="flex w-full flex-wrap items-end justify-center gap-3 sm:gap-5 my-2 sm:my-4 px-2 py-3 min-h-[125px] sm:min-h-[145px]">
         <!-- Grapheme tiles with dots/dashes injected here -->
       </div>
 
@@ -694,7 +720,7 @@
       nextBtn.querySelector('span').textContent = 'Next Story';
 
       const sentence = document.createElement('p');
-      sentence.className = 'font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 text-center leading-relaxed max-w-xl';
+      sentence.className = 'story-sentence font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 text-center max-w-xl';
       sentence.setAttribute('aria-label', storyObj.sentence);
 
       const targetSet = new Set(storyObj.targets.map(word => word.toLowerCase()));
@@ -706,7 +732,7 @@
         const clean = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
         if (targetSet.has(clean)) {
           const target = document.createElement('span');
-          target.className = 'text-purple-700 bg-purple-100 px-1 rounded-lg';
+          target.className = 'story-target text-purple-700 bg-purple-100';
           target.textContent = part;
           sentence.appendChild(target);
         } else {

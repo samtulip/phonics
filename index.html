@@ -153,6 +153,16 @@
           <span class="block text-[10px] sm:text-xs font-sans font-semibold opacity-80">Split & Alt</span>
         </button>
       </nav>
+
+      <!-- Phase 4 reading mode -->
+      <div id="phase4-mode" class="hidden grid grid-cols-2 gap-2 w-full" role="group" aria-label="Phase 4 reading mode">
+        <button id="word-mode-btn" type="button" class="chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]">
+          Alien words
+        </button>
+        <button id="story-mode-btn" type="button" class="chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-white text-slate-600 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]">
+          Story mode
+        </button>
+      </div>
     </header>
 
     <!-- Main Word & Alien Stage Card -->
@@ -210,7 +220,7 @@
       </div>
 
       <!-- Difficulty Level Selector -->
-      <div class="mt-4 flex items-center justify-center gap-2" role="group" aria-label="Difficulty level">
+      <div id="difficulty-selector" class="mt-4 flex items-center justify-center gap-2" role="group" aria-label="Difficulty level">
         <button data-difficulty="easy" class="difficulty-btn chunky-btn text-xs sm:text-sm font-bold py-2 px-3 rounded-full bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]">
           Easy
         </button>
@@ -455,6 +465,59 @@
       ]
     };
 
+    const PHASE4_STORIES = [
+      { sentence: 'The wizzle was a big fluffy dog.', targets: ['wizzle', 'fluffy', 'big', 'was'] },
+      { sentence: 'The flibber and flazzle went on a trip.', targets: ['flibber', 'flazzle', 'went', 'on'] },
+      { sentence: 'The snizzle and snookums played outside.', targets: ['snizzle', 'snookums', 'played', 'outside'] },
+      { sentence: 'The jimjam was a happy kitty cat.', targets: ['jimjam', 'happy', 'kitty', 'cat'] },
+      { sentence: 'The wumplenook and wuggle went to the park.', targets: ['wumplenook', 'wuggle', 'went', 'to'] },
+      { sentence: 'The flibulux and flazzlepunk were best friends.', targets: ['flibulux', 'flazzlepunk', 'were', 'best'] },
+      { sentence: 'The snickelfritz and snookle went on an adventure.', targets: ['snickelfritz', 'snookle', 'went', 'on'] },
+      { sentence: 'The jimjim was a silly goose.', targets: ['jimjim', 'silly', 'goose'] },
+      { sentence: 'The wizzle and whirly went on a bike ride.', targets: ['wizzle', 'whirly', 'went', 'on'] },
+      { sentence: 'The flibber and flazzle were in a band.', targets: ['flibber', 'flazzle', 'were', 'in'] },
+      { sentence: 'The snizzle and snookums loved to dance.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam was a superstar.', targets: ['jimjam', 'superstar'] },
+      { sentence: 'The wumplenook and wuggle were in a play.', targets: ['wumplenook', 'wuggle', 'were', 'in'] },
+      { sentence: 'The flibulux and flazzlepunk were in a sports team.', targets: ['flibulux', 'flazzlepunk', 'were', 'in'] },
+      { sentence: 'The snickelfritz and snookle were in a club.', targets: ['snickelfritz', 'snookle', 'were', 'in'] },
+      { sentence: 'The jimjim was a famous actor.', targets: ['jimjim', 'famous', 'actor'] },
+      { sentence: 'The wizzle and whirly went to the movies.', targets: ['wizzle', 'whirly', 'went', 'to'] },
+      { sentence: 'The flibber and flazzle were in a concert.', targets: ['flibber', 'flazzle', 'were', 'in'] },
+      { sentence: 'The snizzle and snookums loved to eat cake.', targets: ['snizzle', 'snookums', 'loved', 'cake'] },
+      { sentence: 'The jimjam was a delicious dessert.', targets: ['jimjam', 'delicious', 'dessert'] },
+      { sentence: 'The wumplenook and wuggle went to the zoo.', targets: ['wumplenook', 'wuggle', 'went', 'to'] },
+      { sentence: 'The flibulux and flazzlepunk saw a penguin.', targets: ['flibulux', 'flazzlepunk', 'saw', 'penguin'] },
+      { sentence: 'The snickelfritz and snookle went to the beach.', targets: ['snickelfritz', 'snookle', 'went', 'to'] },
+      { sentence: 'The jimjim was a fun day at the beach.', targets: ['jimjim', 'fun', 'day', 'beach'] },
+      { sentence: 'The wizzle and whirly went to the park.', targets: ['wizzle', 'whirly', 'went', 'to'] },
+      { sentence: 'The flibber and flazzle saw a butterfly.', targets: ['flibber', 'flazzle', 'saw', 'butterfly'] },
+      { sentence: 'The snizzle and snookums loved to play outside.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam was a great day to play outside.', targets: ['jimjam', 'great', 'day', 'play'] },
+      { sentence: 'The wumplenook and wuggle went to the store.', targets: ['wumplenook', 'wuggle', 'went', 'to'] },
+      { sentence: 'The flibulux and flazzlepunk bought some milk.', targets: ['flibulux', 'flazzlepunk', 'bought', 'milk'] },
+      { sentence: 'The snickelfritz and snookle saw a cow.', targets: ['snickelfritz', 'snookle', 'saw', 'cow'] },
+      { sentence: 'The jimjim was a happy day to see a cow.', targets: ['jimjim', 'happy', 'day', 'see'] },
+      { sentence: 'The wizzle and whirly went to school.', targets: ['wizzle', 'whirly', 'went', 'to'] },
+      { sentence: 'The flibber and flazzle saw their teacher.', targets: ['flibber', 'flazzle', 'saw', 'teacher'] },
+      { sentence: 'The snizzle and snookums loved to learn.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam was a great day to learn.', targets: ['jimjam', 'great', 'day', 'learn'] },
+      { sentence: 'The wumplenook and wuggle went to the library.', targets: ['wumplenook', 'wuggle', 'went', 'to'] },
+      { sentence: 'The flibulux and flazzlepunk found a book.', targets: ['flibulux', 'flazzlepunk', 'found', 'book'] },
+      { sentence: 'The snickelfritz and snookle saw a robot.', targets: ['snickelfritz', 'snookle', 'saw', 'robot'] },
+      { sentence: 'The jimjim was a fun day to play with a robot.', targets: ['jimjim', 'fun', 'day', 'play'] },
+      { sentence: 'The wizzle and whirly went to the museum.', targets: ['wizzle', 'whirly', 'went', 'to'] },
+      { sentence: 'The flibber and flazzle saw a dinosaur.', targets: ['flibber', 'flazzle', 'saw', 'dinosaur'] },
+      { sentence: 'The snizzle and snookums loved to see a dinosaur.', targets: ['snizzle', 'snookums', 'loved', 'to'] },
+      { sentence: 'The jimjam was a great day to see a dinosaur.', targets: ['jimjam', 'great', 'day', 'see'] },
+      { sentence: 'The wumplenook and wuggle went to the garden.', targets: ['wumplenook', 'wuggle', 'went', 'to'] },
+      { sentence: 'The flibulux and flazzlepunk saw a flower.', targets: ['flibulux', 'flazzlepunk', 'saw', 'flower'] },
+      { sentence: 'The snickelfritz and snookle loved to pick flowers.', targets: ['snickelfritz', 'snookle', 'loved', 'to'] },
+      { sentence: 'The jimjim was a fun day to pick flowers.', targets: ['jimjim', 'fun', 'day', 'pick'] },
+      { sentence: 'The wizzle and whirly went to the beach at sunset.', targets: ['wizzle', 'whirly', 'went', 'to'] },
+      { sentence: 'The flibber and flazzle saw a beautiful sunset.', targets: ['flibber', 'flazzle', 'saw', 'beautiful'] }
+    ];
+
     // Cute Pastel Alien SVG Generator
     const ALIEN_PALETTES = [
       { body: '#A7F3D0', belly: '#D1FAE5', spots: '#34D399', horns: '#FDE68A' }, // Mint
@@ -529,7 +592,10 @@
     // App State
     let currentPhase = 2;
     let currentWordObj = null;
+    let currentStoryObj = null;
+    let currentMode = 'word';
     let usedIndices = { 2: [], 3: [], 4: [], 5: [] };
+    let usedStoryIndices = [];
     let decodedCount = 0;
     let difficultyLevel = 'easy';
     let wordCounter = 0;
@@ -548,6 +614,10 @@
     const phaseBtns = document.querySelectorAll('.phase-btn');
     const difficultyBtns = document.querySelectorAll('.difficulty-btn');
     const wordModeTip = document.getElementById('word-mode-tip');
+    const phase4Mode = document.getElementById('phase4-mode');
+    const wordModeBtn = document.getElementById('word-mode-btn');
+    const storyModeBtn = document.getElementById('story-mode-btn');
+    const difficultySelector = document.getElementById('difficulty-selector');
 
     function setDifficultyLevel(level) {
       difficultyLevel = level;
@@ -601,12 +671,60 @@
       return list[idx];
     }
 
+    function getNextStory() {
+      if (usedStoryIndices.length >= PHASE4_STORIES.length) {
+        usedStoryIndices = [];
+      }
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * PHASE4_STORIES.length);
+      } while (usedStoryIndices.includes(idx));
+      usedStoryIndices.push(idx);
+      return PHASE4_STORIES[idx];
+    }
+
+    function renderStory(storyObj) {
+      wordStage.innerHTML = '';
+      parentBox.classList.add('hidden');
+      currentWordAwarded = false;
+      wordCounter++;
+      difficultySelector.classList.add('hidden');
+      alienContainer.innerHTML = createAlienSVG(wordCounter);
+      wordModeTip.textContent = 'Read the sentence aloud';
+      nextBtn.querySelector('span').textContent = 'Next Story';
+
+      const sentence = document.createElement('p');
+      sentence.className = 'font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 text-center leading-relaxed max-w-xl';
+      sentence.setAttribute('aria-label', storyObj.sentence);
+
+      const targetSet = new Set(storyObj.targets.map(word => word.toLowerCase()));
+      storyObj.sentence.split(/(\s+)/).forEach(part => {
+        if (/^\s+$/.test(part)) {
+          sentence.appendChild(document.createTextNode(part));
+          return;
+        }
+        const clean = part.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '').toLowerCase();
+        if (targetSet.has(clean)) {
+          const target = document.createElement('span');
+          target.className = 'text-purple-700 bg-purple-100 px-1 rounded-lg';
+          target.textContent = part;
+          sentence.appendChild(target);
+        } else {
+          sentence.appendChild(document.createTextNode(part));
+        }
+      });
+
+      wordStage.appendChild(sentence);
+    }
+
     // Render the word with interactive sound buttons (dots & dashes)
     function renderWord(wordObj) {
       wordStage.innerHTML = '';
       parentBox.classList.add('hidden');
       currentWordAwarded = false;
       wordCounter++;
+      difficultySelector.classList.remove('hidden');
+      nextBtn.querySelector('span').textContent = 'Next Alien Word';
 
       // Update Alien
       alienContainer.innerHTML = createAlienSVG(wordCounter);
@@ -750,11 +868,18 @@
 
     // Event Listeners
     checkBtn.addEventListener('click', () => {
-      if (!currentWordObj) return;
-      phoneticGuide.textContent = `Sounds: ${currentWordObj.guide} → "${currentWordObj.ttsWord}"`;
-      parentBox.classList.remove('hidden');
-      animateSweep();
-      speakBlendedWord(currentWordObj.ttsWord);
+      if (currentMode === 'story') {
+        if (!currentStoryObj) return;
+        phoneticGuide.textContent = `Read: "${currentStoryObj.sentence}"`;
+        parentBox.classList.remove('hidden');
+        speakBlendedWord(currentStoryObj.sentence);
+      } else {
+        if (!currentWordObj) return;
+        phoneticGuide.textContent = `Sounds: ${currentWordObj.guide} → "${currentWordObj.ttsWord}"`;
+        parentBox.classList.remove('hidden');
+        animateSweep();
+        speakBlendedWord(currentWordObj.ttsWord);
+      }
 
       // Award a star once per decoded word
       if (!currentWordAwarded) {
@@ -765,20 +890,34 @@
     });
 
     reportPronunciationBtn.addEventListener('click', () => {
-      if (!currentWordObj) return;
-
-      const word = currentWordObj.graphemes.join('');
+      let title;
+      let body;
+      if (currentMode === 'story') {
+        if (!currentStoryObj) return;
+        title = 'Pronunciation issue with a Phase 4 story';
+        body = `### Story sentence\n${currentStoryObj.sentence}\n\n### What seems wrong?\n`;
+      } else {
+        if (!currentWordObj) return;
+        const word = currentWordObj.graphemes.join('');
+        title = `Pronunciation issue with "${word}"`;
+        body = `### Alien word\n${word}\n\n### Pronunciation used by Parent Check\n${currentWordObj.ttsWord}\n\n### What seems wrong?\n`;
+      }
       const params = new URLSearchParams({
-        title: `Pronunciation issue with "${word}"`,
-        body: `### Alien word\n${word}\n\n### Pronunciation used by Parent Check\n${currentWordObj.ttsWord}\n\n### What seems wrong?\n`,
+        title,
+        body,
       });
       window.open(`https://github.com/samtulip/phonics/issues/new?${params}`, '_blank', 'noopener,noreferrer');
     });
 
     nextBtn.addEventListener('click', () => {
       playTapPop(1.3);
-      currentWordObj = getNextWord(currentPhase);
-      renderWord(currentWordObj);
+      if (currentMode === 'story' && currentPhase === 4) {
+        currentStoryObj = getNextStory();
+        renderStory(currentStoryObj);
+      } else {
+        currentWordObj = getNextWord(currentPhase);
+        renderWord(currentWordObj);
+      }
     });
 
     alienContainer.addEventListener('click', () => {
@@ -804,18 +943,60 @@
 
         if (selectedPhase === 4) {
           setDifficultyLevel('hard');
+          phase4Mode.classList.remove('hidden');
+        } else {
+          phase4Mode.classList.add('hidden');
+          if (currentMode === 'story') {
+            currentMode = 'word';
+            setWordModeButtons();
+          }
         }
 
-        currentWordObj = getNextWord(currentPhase);
-        renderWord(currentWordObj);
+        if (selectedPhase === 4 && currentMode === 'story') {
+          currentStoryObj = getNextStory();
+          renderStory(currentStoryObj);
+        } else {
+          currentWordObj = getNextWord(currentPhase);
+          renderWord(currentWordObj);
+        }
       });
     });
 
     difficultyBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         setDifficultyLevel(btn.dataset.difficulty);
-        renderWord(currentWordObj);
+        if (currentMode === 'story') {
+          renderStory(currentStoryObj);
+        } else {
+          renderWord(currentWordObj);
+        }
       });
+    });
+
+    function setWordModeButtons() {
+      if (currentMode === 'story') {
+        wordModeBtn.className = 'chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-white text-slate-600 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]';
+        storyModeBtn.className = 'chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]';
+      } else {
+        wordModeBtn.className = 'chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-sky-200 text-sky-900 border-2 border-sky-300 shadow-[0_3px_0_#7DD3FC]';
+        storyModeBtn.className = 'chunky-btn py-2 px-3 rounded-2xl font-display font-bold text-sm bg-white text-slate-600 border-2 border-slate-200 shadow-[0_3px_0_#E2E8F0]';
+      }
+    }
+
+    wordModeBtn.addEventListener('click', () => {
+      if (currentPhase !== 4) return;
+      currentMode = 'word';
+      setWordModeButtons();
+      currentWordObj = getNextWord(4);
+      renderWord(currentWordObj);
+    });
+
+    storyModeBtn.addEventListener('click', () => {
+      if (currentPhase !== 4) return;
+      currentMode = 'story';
+      setWordModeButtons();
+      currentStoryObj = getNextStory();
+      renderStory(currentStoryObj);
     });
 
     // Initial Load

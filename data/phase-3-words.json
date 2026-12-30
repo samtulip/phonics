@@ -1,452 +1,492 @@
 [
   {
     "graphemes": [
-      "sh",
+      "j",
       "a",
-      "p"
+      "m"
     ],
-    "ttsWord": "shap",
-    "guide": "sh - a - p"
+    "ttsWord": "jam",
+    "guide": "j - a - m",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "ch",
+      "v",
       "a",
+      "n"
+    ],
+    "ttsWord": "van",
+    "guide": "v - a - n",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "w",
+      "e",
       "b"
     ],
-    "ttsWord": "chab",
-    "guide": "ch - a - b"
-  },
-  {
-    "graphemes": [
-      "th",
-      "i",
-      "m"
-    ],
-    "ttsWord": "thim",
-    "guide": "th - i - m"
-  },
-  {
-    "graphemes": [
-      "qu",
-      "e",
-      "g"
-    ],
-    "ttsWord": "kweg",
-    "guide": "qu - e - g"
-  },
-  {
-    "graphemes": [
-      "z",
-      "ee",
-      "p"
-    ],
-    "ttsWord": "zeep",
-    "guide": "z - ee - p"
-  },
-  {
-    "graphemes": [
-      "b",
-      "oa",
-      "m"
-    ],
-    "ttsWord": "boam",
-    "guide": "b - oa - m"
+    "ttsWord": "web",
+    "guide": "w - e - b",
+    "type": "Real"
   },
   {
     "graphemes": [
       "f",
-      "ai",
-      "n"
+      "o",
+      "x"
     ],
-    "ttsWord": "fain",
-    "guide": "f - ai - n (rhymes with rain)"
-  },
-  {
-    "graphemes": [
-      "v",
-      "igh",
-      "t"
-    ],
-    "ttsWord": "vight",
-    "guide": "v - igh - t (rhymes with night)"
-  },
-  {
-    "graphemes": [
-      "j",
-      "oo",
-      "b"
-    ],
-    "ttsWord": "joob",
-    "guide": "j - oo - b (long oo as in moon)"
-  },
-  {
-    "graphemes": [
-      "k",
-      "ar",
-      "p"
-    ],
-    "ttsWord": "karp",
-    "guide": "k - ar - p (rhymes with harp)"
-  },
-  {
-    "graphemes": [
-      "g",
-      "or",
-      "n"
-    ],
-    "ttsWord": "gorn",
-    "guide": "g - or - n (rhymes with horn)"
+    "ttsWord": "fox",
+    "guide": "f - o - x",
+    "type": "Real"
   },
   {
     "graphemes": [
       "z",
-      "ur",
-      "f"
-    ],
-    "ttsWord": "zerf",
-    "guide": "z - ur - f (rhymes with surf)"
-  },
-  {
-    "graphemes": [
-      "p",
-      "ow",
-      "d"
-    ],
-    "ttsWord": "powd",
-    "guide": "p - ow - d (rhymes with loud)"
-  },
-  {
-    "graphemes": [
-      "m",
-      "oi",
-      "b"
-    ],
-    "ttsWord": "moib",
-    "guide": "m - oi - b (oi as in coin)"
-  },
-  {
-    "graphemes": [
-      "sh",
-      "ear",
-      "p"
-    ],
-    "ttsWord": "shearp",
-    "guide": "sh - ear - p (ear as in hear)"
-  },
-  {
-    "graphemes": [
-      "ch",
-      "air",
-      "g"
-    ],
-    "ttsWord": "chairg",
-    "guide": "ch - air - g"
-  },
-  {
-    "graphemes": [
-      "th",
-      "er",
-      "b"
-    ],
-    "ttsWord": "therb",
-    "guide": "th - er - b"
-  },
-  {
-    "graphemes": [
-      "n",
       "i",
-      "ng"
-    ],
-    "ttsWord": "ning",
-    "guide": "n - i - ng"
-  },
-  {
-    "graphemes": [
-      "sh",
-      "ee",
-      "b"
-    ],
-    "ttsWord": "sheeb",
-    "guide": "sh - ee - b"
-  },
-  {
-    "graphemes": [
-      "ch",
-      "oo",
       "p"
     ],
-    "ttsWord": "choop",
-    "guide": "ch - oo - p"
-  },
-  {
-    "graphemes": [
-      "th",
-      "oa",
-      "m"
-    ],
-    "ttsWord": "thoam",
-    "guide": "th - oa - m"
-  },
-  {
-    "graphemes": [
-      "ng",
-      "ai",
-      "r"
-    ],
-    "ttsWord": "ngair",
-    "guide": "ng - ai - r"
+    "ttsWord": "zip",
+    "guide": "z - i - p",
+    "type": "Real"
   },
   {
     "graphemes": [
       "qu",
-      "igh",
+      "ee",
       "n"
     ],
-    "ttsWord": "kighn",
-    "guide": "qu - igh - n"
+    "ttsWord": "queen",
+    "guide": "qu - ee - n",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "b",
-      "ee",
-      "th"
-    ],
-    "ttsWord": "beeth",
-    "guide": "b - ee - th"
-  },
-  {
-    "graphemes": [
-      "d",
-      "oa",
-      "z"
-    ],
-    "ttsWord": "doaz",
-    "guide": "d - oa - z"
-  },
-  {
-    "graphemes": [
-      "h",
-      "ai",
-      "b"
-    ],
-    "ttsWord": "haib",
-    "guide": "h - ai - b"
-  },
-  {
-    "graphemes": [
-      "m",
-      "igh",
+      "ch",
+      "i",
       "p"
     ],
-    "ttsWord": "mighp",
-    "guide": "m - igh - p"
+    "ttsWord": "chip",
+    "guide": "ch - i - p",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "o",
+      "p"
+    ],
+    "ttsWord": "shop",
+    "guide": "sh - o - p",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "th",
+      "i",
+      "n"
+    ],
+    "ttsWord": "thin",
+    "guide": "th - i - n",
+    "type": "Real"
   },
   {
     "graphemes": [
       "r",
+      "i",
+      "ng"
+    ],
+    "ttsWord": "ring",
+    "guide": "r - i - ng",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "r",
+      "ai",
+      "n"
+    ],
+    "ttsWord": "rain",
+    "guide": "r - ai - n",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "f",
+      "ee",
+      "t"
+    ],
+    "ttsWord": "feet",
+    "guide": "f - ee - t",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "n",
+      "igh",
+      "t"
+    ],
+    "ttsWord": "night",
+    "guide": "n - igh - t",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "b",
+      "oa",
+      "t"
+    ],
+    "ttsWord": "boat",
+    "guide": "b - oa - t",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "m",
       "oo",
       "n"
     ],
-    "ttsWord": "roon",
-    "guide": "r - oo - n"
+    "ttsWord": "moon",
+    "guide": "m - oo - n",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "l",
-      "ar",
-      "m"
+      "b",
+      "oo",
+      "k"
     ],
-    "ttsWord": "larm",
-    "guide": "l - ar - m"
+    "ttsWord": "book",
+    "guide": "b - oo - k",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "v",
+      "c",
+      "ar"
+    ],
+    "ttsWord": "car",
+    "guide": "c - ar",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "f",
       "or",
-      "p"
+      "k"
     ],
-    "ttsWord": "vorp",
-    "guide": "v - or - p"
+    "ttsWord": "fork",
+    "guide": "f - or - k",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "g",
+      "t",
       "ur",
-      "d"
+      "n"
     ],
-    "ttsWord": "gerd",
-    "guide": "g - ur - d"
+    "ttsWord": "turn",
+    "guide": "t - ur - n",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "z",
-      "ow",
-      "b"
+      "c",
+      "ow"
     ],
-    "ttsWord": "zowb",
-    "guide": "z - ow - b (rhymes with cow)"
+    "ttsWord": "cow",
+    "guide": "c - ow",
+    "type": "Real"
   },
   {
     "graphemes": [
       "c",
       "oi",
-      "r"
-    ],
-    "ttsWord": "coir",
-    "guide": "c - oi - r"
-  },
-  {
-    "graphemes": [
-      "sh",
-      "ear",
-      "m"
-    ],
-    "ttsWord": "shearm",
-    "guide": "sh - ear - m"
-  },
-  {
-    "graphemes": [
-      "p",
-      "air",
-      "g"
-    ],
-    "ttsWord": "pairg",
-    "guide": "p - air - g"
-  },
-  {
-    "graphemes": [
-      "d",
-      "er",
       "n"
     ],
-    "ttsWord": "dern",
-    "guide": "d - er - n"
+    "ttsWord": "coin",
+    "guide": "c - oi - n",
+    "type": "Real"
   },
   {
     "graphemes": [
-      "t",
-      "i",
-      "ng"
+      "h",
+      "ear"
     ],
-    "ttsWord": "ting",
-    "guide": "t - i - ng"
-  },
-  {
-    "graphemes": [
-      "m",
-      "e",
-      "ng"
-    ],
-    "ttsWord": "meng",
-    "guide": "m - e - ng"
-  },
-  {
-    "graphemes": [
-      "f",
-      "a",
-      "ng"
-    ],
-    "ttsWord": "fang",
-    "guide": "f - a - ng"
-  },
-  {
-    "graphemes": [
-      "qu",
-      "a",
-      "ck"
-    ],
-    "ttsWord": "kwack",
-    "guide": "qu - a - ck"
+    "ttsWord": "hear",
+    "guide": "h - ear",
+    "type": "Real"
   },
   {
     "graphemes": [
       "ch",
-      "i",
-      "ll"
+      "air"
     ],
-    "ttsWord": "chill",
-    "guide": "ch - i - ll"
-  },
-  {
-    "graphemes": [
-      "th",
-      "e",
-      "ss"
-    ],
-    "ttsWord": "thess",
-    "guide": "th - e - ss"
-  },
-  {
-    "graphemes": [
-      "sh",
-      "u",
-      "ck"
-    ],
-    "ttsWord": "shuck",
-    "guide": "sh - u - ck"
-  },
-  {
-    "graphemes": [
-      "n",
-      "oa",
-      "r"
-    ],
-    "ttsWord": "noar",
-    "guide": "n - oa - r"
-  },
-  {
-    "graphemes": [
-      "g",
-      "ee",
-      "z"
-    ],
-    "ttsWord": "geez",
-    "guide": "g - ee - z"
+    "ttsWord": "chair",
+    "guide": "ch - air",
+    "type": "Real"
   },
   {
     "graphemes": [
       "p",
-      "igh",
-      "l"
+      "ure"
     ],
-    "ttsWord": "pighl",
-    "guide": "p - igh - l"
+    "ttsWord": "pure",
+    "guide": "p - ure",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "f",
+      "er",
+      "n"
+    ],
+    "ttsWord": "fern",
+    "guide": "f - er - n",
+    "type": "Real"
+  },
+  {
+    "graphemes": [
+      "j",
+      "o",
+      "p"
+    ],
+    "ttsWord": "jopp",
+    "guide": "j - o - p",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "v",
+      "i",
+      "x"
+    ],
+    "ttsWord": "vicks",
+    "guide": "v - i - x",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "y",
+      "e",
+      "b"
+    ],
+    "ttsWord": "yebb",
+    "guide": "y - e - b",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "qu",
+      "i",
+      "b"
+    ],
+    "ttsWord": "kwib",
+    "guide": "qu - i - b",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "a",
+      "g"
+    ],
+    "ttsWord": "chag",
+    "guide": "ch - a - g",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "sh",
+      "e",
+      "b"
+    ],
+    "ttsWord": "shebb",
+    "guide": "sh - e - b",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "th",
+      "o",
+      "d"
+    ],
+    "ttsWord": "thodd",
+    "guide": "th - o - d",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "n",
+      "u",
+      "ng"
+    ],
+    "ttsWord": "nung",
+    "guide": "n - u - ng",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "g",
+      "ai",
+      "d"
+    ],
+    "ttsWord": "gayd",
+    "guide": "g - ai - d",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "d",
+      "ee",
+      "t"
+    ],
+    "ttsWord": "deet",
+    "guide": "d - ee - t",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "v",
+      "igh"
+    ],
+    "ttsWord": "vie",
+    "guide": "v - igh",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "z",
+      "oa",
+      "m"
+    ],
+    "ttsWord": "zohm",
+    "guide": "z - oa - m",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "n",
+      "oo",
+      "t"
+    ],
+    "ttsWord": "noot",
+    "guide": "n - oo - t",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "p",
+      "oo",
+      "k"
+    ],
+    "ttsWord": "pook",
+    "guide": "p - oo - k",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "z",
+      "ar",
+      "f"
+    ],
+    "ttsWord": "zarf",
+    "guide": "z - ar - f",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "d",
+      "or",
+      "n"
+    ],
+    "ttsWord": "dorn",
+    "guide": "d - or - n",
+    "type": "Nonsense"
   },
   {
     "graphemes": [
       "b",
       "ur",
-      "n"
+      "p"
     ],
-    "ttsWord": "bern",
-    "guide": "b - ur - n"
+    "ttsWord": "burp",
+    "guide": "b - ur - p",
+    "type": "Nonsense"
   },
   {
     "graphemes": [
-      "r",
-      "oi",
-      "d"
+      "f",
+      "ow",
+      "n"
     ],
-    "ttsWord": "roid",
-    "guide": "r - oi - d"
+    "ttsWord": "fown",
+    "guide": "f - ow - n",
+    "type": "Nonsense"
   },
   {
     "graphemes": [
       "j",
-      "air",
-      "p"
+      "oi",
+      "l"
     ],
-    "ttsWord": "jairp",
-    "guide": "j - air - p"
+    "ttsWord": "jowl",
+    "guide": "j - oi - l",
+    "type": "Nonsense"
   },
   {
     "graphemes": [
-      "w",
-      "ear",
+      "m",
+      "ear"
+    ],
+    "ttsWord": "meer",
+    "guide": "m - ear",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "g",
+      "air"
+    ],
+    "ttsWord": "gair",
+    "guide": "g - air",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "v",
+      "ure"
+    ],
+    "ttsWord": "vyure",
+    "guide": "v - ure",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "z",
+      "er",
       "b"
     ],
-    "ttsWord": "wearb",
-    "guide": "w - ear - b"
+    "ttsWord": "zurb",
+    "guide": "z - er - b",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "ch",
+      "o",
+      "x"
+    ],
+    "ttsWord": "chocks",
+    "guide": "ch - o - x",
+    "type": "Nonsense"
+  },
+  {
+    "graphemes": [
+      "qu",
+      "air"
+    ],
+    "ttsWord": "kwair",
+    "guide": "qu - air",
+    "type": "Nonsense"
   }
 ]
